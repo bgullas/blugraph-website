@@ -9,7 +9,7 @@ minutes: 5
 related:
   - { label: 'Indoor air quality', href: '/solutions/buildings/iaq/' }
   - { label: 'Energy', href: '/solutions/buildings/energy/' }
-  - { label: 'Buildings and facilities', href: '/solutions/buildings/' }
+  - { label: 'Buildings, data centres, clean rooms and facilities', href: '/solutions/buildings/' }
 ---
 
 A meeting room that feels stuffy after an hour is short of fresh air. People notice it as tiredness and loss of attention long before anyone thinks about ventilation. A carbon dioxide (CO₂) sensor measures the same thing with a number.

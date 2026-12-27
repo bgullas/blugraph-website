@@ -31,12 +31,18 @@ export const areas = [
   },
   {
     id: 'buildings',
-    name: 'Buildings and facilities',
-    buyer: 'facility managers, and data centre and cold chain operators',
+    name: 'Buildings, data centres, clean rooms and facilities',
+    buyer: 'facility managers, data centre and clean room operators, and cold chain operators',
     promise: 'Healthier rooms, lower energy use and early warning for critical rooms and stores.',
     intro:
-      'Rooms, racks, cold stores and switchboards all give early signs before something goes wrong. These systems read those signs every few minutes and tell the right person while there is still time to act.',
+      'Rooms, racks, controlled spaces, cold stores and switchboards all give early signs before something goes wrong. These systems read those signs every few minutes and tell the right person while there is still time to act.',
     also: [],
+    segments: [
+      { name: 'Buildings', text: 'Healthy air in offices, shops and classrooms, and energy use that follows the people in the building.', ids: ['iaq', 'energy'] },
+      { name: 'Data centres and server rooms', text: 'Rack temperature, humidity, water leaks and power, on a system with its own power and network.', ids: ['datacentre', 'energy'] },
+      { name: 'Clean rooms and controlled spaces', text: 'Continuous temperature, humidity and airborne particle readings, with alerts and a record for audits.', ids: ['iaq', 'coldroom', 'energy'] },
+      { name: 'Warehouses, cold stores and other facilities', text: 'Wireless temperature and humidity sensors that keep recording through a power failure.', ids: ['coldroom', 'energy'] },
+    ],
   },
   {
     id: 'industry',
