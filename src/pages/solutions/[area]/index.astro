@@ -29,6 +29,22 @@ const lead = a.own[0];
 <Figure fig={figures[lead.id].overview} eager alt={`System picture of the ${lead.name} solution`} caption={`Example system: ${lead.name}`} />
 </div>
 </section>
+{a.segments && (
+<section class="section section-white">
+<div class="wrap stack-lg">
+<h2>Who it is for</h2>
+<div class="row">
+{a.segments.map((g) => (
+<div class={`card a-${a.id}`}>
+<h3>{g.name}</h3>
+<p>{g.text}</p>
+<ul class="tags">{g.solutions.map((s) => <li><a href={s.url}>{s.name}</a></li>)}</ul>
+</div>
+))}
+</div>
+</div>
+</section>
+)}
 <section class="section">
 <div class="wrap stack-lg">
 <h2>Solutions in this area</h2>

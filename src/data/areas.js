@@ -49,12 +49,18 @@ export const areas = [
   },
   {
     id: 'schools',
-    name: 'Schools, campuses and secure sites',
-    buyer: 'school operations managers, and condominium and site managers',
-    promise: 'Safer outdoor activity, smoother pick-up and controlled vehicle access.',
+    name: 'Schools, campuses, hotels, malls and secure sites',
+    buyer: 'school and campus operations managers, hotel and mall facility managers, and security managers of government and private sites',
+    promise: 'Safer outdoor spaces, healthier rooms, lower energy use and controlled vehicle access.',
     intro:
-      'Schools and managed sites look after many people with a small team. These systems warn everyone outdoors of lightning and heat, keep the pick-up point orderly and let only registered vehicles in.',
-    also: ['wbgt', 'iaq'],
+      'Places that look after many people with a small team need early warning and a clear record. These systems warn everyone outdoors of lightning and heat, keep rooms healthy and energy use in check, and let only registered vehicles in.',
+    also: ['wbgt', 'iaq', 'energy'],
+    segments: [
+      { name: 'Schools', text: 'Lightning and heat warning for fields and pools, an orderly pick-up point, and healthy classrooms.', ids: ['lightning', 'dismissal', 'wbgt', 'iaq'] },
+      { name: 'Higher education and university campuses', text: 'Large open grounds, many buildings and controlled car parks, seen on one platform.', ids: ['lightning', 'anpr', 'iaq', 'energy'] },
+      { name: 'Hotels and malls', text: 'Comfortable air for guests and shoppers, lower energy cost, and smooth vehicle entry.', ids: ['iaq', 'energy', 'anpr', 'lightning'] },
+      { name: 'Government and private secure sites', text: 'Only registered vehicles enter, with a full record of every entry and exit.', ids: ['anpr', 'lightning', 'energy'] },
+    ],
   },
 ];
 
@@ -63,6 +69,7 @@ areas.forEach((a) => {
   a.own = solutions.filter((s) => s.area === a.id);
   a.shared = a.also.map((id) => solutions.find((s) => s.id === id));
   a.all = [...a.own, ...a.shared];
+  (a.segments || []).forEach((g) => { g.solutions = g.ids.map((id) => solutions.find((s) => s.id === id)); });
 });
 
 export const area = (id) => areas.find((a) => a.id === id);
