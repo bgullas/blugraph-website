@@ -16,6 +16,18 @@ export const site = {
   // Address of a form service that accepts a POST (for example Formspree or Basin).
   // While this is empty, the quote form opens the visitor's email app instead.
   formEndpoint: '',
+  // Free demo and consultation requests (the /demo/ page).
+  // demoTo receives the request; demoCc is copied.
+  demoTo: 'contact@blugraph.com',
+  demoCc: [],
+  // 1. Address of a booking page that reads the calendar (for example Microsoft Bookings).
+  //    When set, the /demo/ page shows that page, with live free times, in place of the form.
+  bookingUrl: 'https://bookings.cloud.microsoft/book/BluGraphDemo@blugraph.com/',
+  // 2. Or the addresses of a small server function: slotsEndpoint returns free one-hour
+  //    slots as a JSON list of ISO start times; demoEndpoint accepts the request as a POST.
+  //    While both are empty, the form offers preferred times and opens the visitor's email app.
+  slotsEndpoint: '',
+  demoEndpoint: '',
   offices: [
     { place: 'Singapore', lines: ['Ark@Gambas, 7 Gambas Crescent #09-24', 'Singapore 757087'] },
     { place: 'India', lines: ['Whitefield, Bengaluru 560066'] },

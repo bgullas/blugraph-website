@@ -1,9 +1,9 @@
 ---
-const { title = 'Tell us what you need to measure, and where.', text = 'We reply within one working day.', href = '/contact/#quote', label = 'Request a quote' } = Astro.props;
+const { title = 'Tell us what you need to measure, and where.', text = 'We reply within one working day.', href = '/contact/#quote', label = 'Request a quote', demo = '/demo/' } = Astro.props;
 ---
 <section class="cta">
 <div class="wrap">
 <div class="stack" style="gap: 6px"><h2>{title}</h2><p>{text}</p></div>
-<a class="btn btn-primary" href={href}>{label}</a>
+<div class="btn-row"><a class="btn btn-primary" href={href}>{label}</a><a class="btn btn-ghost" href={demo}>Book a free demo</a></div>
 </div>
 </section>

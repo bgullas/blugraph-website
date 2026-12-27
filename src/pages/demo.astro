@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+import DemoForm from '../components/DemoForm.astro';
+import ContactList from '../components/ContactList.astro';
+import { site } from '../data/site.js';
+---
+<Base title="Free demo and consultation" description="Request a free one-hour demo and consultation with a BluGraph engineer. Choose the solution, tell us about your site and pick a time.">
+<section class="page-hero">
+<div class="wrap stack">
+<ol class="crumbs"><li><a href="/">Home</a></li><li>Free demo and consultation</li></ol>
+<h1>Request a free demo and consultation</h1>
+<p class="lead">One hour with a BluGraph engineer. See the live dashboard for the solution you choose, and talk through your site, your limits and your timing. There is no charge and no obligation.</p>
+</div>
+</section>
+<section class="section">
+<div class="wrap split">
+<div class="side stack" style="gap: 20px">
+<h2>What you get in the hour</h2>
+<ol class="steps">
+<li><strong>A live demonstration</strong><span>The BluLog dashboard, alarms and reports for the solution you are interested in.</span></li>
+<li><strong>A look at your site</strong><span>What to measure, where to mount it, and the power and network it needs.</span></li>
+<li><strong>A clear next step</strong><span>An outline of the system and what a site survey would cover.</span></li>
+</ol>
+<div class="stack" style="gap: 6px"><h3>Prefer to talk first?</h3><ContactList /></div>
+</div>
+<div class="main" id="book">
+{site.bookingUrl
+  ? <div class="booking stack" style="gap: 14px"><h2 style="font-size: 22px">Choose a time</h2><p>Pick a free one-hour slot, tell us which project you are interested in, and add your contact details. You receive a confirmation and a calendar invitation by email.</p><div><a class="btn btn-line" href={site.bookingUrl} target="_blank" rel="noopener">Open the booking page in a new tab</a></div><iframe src={site.bookingUrl} title="Book a free demo and consultation" loading="lazy"></iframe></div>
+  : <DemoForm />}
+</div>
+</div>
+</section>
+</Base>

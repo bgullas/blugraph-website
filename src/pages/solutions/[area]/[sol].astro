@@ -27,7 +27,7 @@ const quote = `/contact/?for=${encodeURIComponent(s.name)}#quote`;
 <h1>{s.name}</h1>
 <p class="promise">{s.promise}</p>
 <p class="lead">{s.intro}</p>
-<div><a class="btn btn-primary" href={quote}>Request a quote for this solution</a></div>
+<div class="btn-row"><a class="btn btn-primary" href={quote}>Request a quote for this solution</a><a class="btn btn-ghost" href={`/demo/?for=${encodeURIComponent(s.name)}`}>Book a free demo</a></div>
 </div>
 </section>
 
