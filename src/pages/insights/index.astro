@@ -1,0 +1,27 @@
+---
+import Base from '../../layouts/Base.astro';
+import Cta from '../../components/Cta.astro';
+const posts = Object.values(import.meta.glob('./*.md', { eager: true })).sort((a, b) => new Date(b.frontmatter.date) - new Date(a.frontmatter.date) || a.frontmatter.order - b.frontmatter.order);
+---
+<Base title="Insights" description="Practical articles from BluGraph on connected sensing: cloud architecture, security, noise limits, lightning warning and reliable connectivity.">
+<section class="page-hero">
+<div class="wrap stack">
+<ol class="crumbs"><li><a href="/">Home</a></li><li>Insights</li></ol>
+<h1>Insights</h1>
+<p class="lead">Practical articles on connected sensing: how the systems are built, what the rules ask for, and what makes data dependable.</p>
+</div>
+</section>
+<section class="section">
+<div class="wrap row">
+{posts.map((p) => (
+<a class="card" href={p.url}>
+<span class="mono">{p.frontmatter.topic}</span>
+<h3>{p.frontmatter.title}</h3>
+<p>{p.frontmatter.summary}</p>
+<span class="more">{p.frontmatter.minutes} minute read →</span>
+</a>
+))}
+</div>
+</section>
+<Cta />
+</Base>

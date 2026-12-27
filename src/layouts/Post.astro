@@ -1,0 +1,27 @@
+---
+import Base from './Base.astro';
+import Cta from '../components/Cta.astro';
+const { frontmatter: f } = Astro.props;
+const date = new Date(f.date).toLocaleDateString('en-SG', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+<Base title={f.title} description={f.summary}>
+<section class="page-hero">
+<div class="wrap stack" style="max-width: 860px">
+<ol class="crumbs"><li><a href="/">Home</a></li><li><a href="/insights/">Insights</a></li></ol>
+<div class="mono">{f.topic}</div>
+<h1>{f.title}</h1>
+<p class="lead">{f.summary}</p>
+<p class="small" style="color: var(--on-navy)">{date} · {f.minutes} minute read</p>
+</div>
+</section>
+<article class="section">
+<div class="wrap prose"><slot /></div>
+</article>
+{f.related && (
+<section class="section section-white" style="padding: 40px 0">
+<div class="wrap" style="max-width: 860px"><h2 style="font-size: 22px; margin-bottom: 12px">Related on this site</h2>
+<ul class="tags">{f.related.map((r) => <li><a href={r.href}>{r.label}</a></li>)}</ul></div>
+</section>
+)}
+<Cta />
+</Base>
