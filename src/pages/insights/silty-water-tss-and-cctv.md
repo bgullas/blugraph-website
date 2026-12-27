@@ -14,13 +14,13 @@ related:
 
 When rain falls on bare earth, it carries fine soil into the site drains. If that water reaches a public drain, the silt travels to canals and reservoirs, where it settles, blocks flow and makes treatment harder. Keeping silt on the site is the purpose of Earth Control Measures (ECM).
 
-## What PUB requires, in outline
+## The compliance requirements, in outline
 
-PUB, Singapore's national water agency, publishes the ECM requirements. In summary:
+The compliance requirements for ECM in Singapore are published. In summary:
 
 - Contractors must ensure that activities on site do not cause silty discharge to waterways.
-- An ECM plan, designed and endorsed by a Qualified Erosion Control Professional, must be submitted to PUB and put in place before construction work starts.
-- Since 2016, contractors of sites of 0.2 hectares and above must install closed-circuit television cameras at public drains to show the treated water being discharged. PUB's system analyses the images and sends alerts on silty discharge.
+- An ECM plan, designed and endorsed by a Qualified Erosion Control Professional, must be submitted for approval and put in place before construction work starts.
+- Since 2016, contractors of sites of 0.2 hectares and above must install closed-circuit television cameras at public drains to show the treated water being discharged. The authority's system analyses the images and sends alerts on silty discharge.
 
 The discharge limit widely applied to construction sites is 50 mg/L of Total Suspended Solids (TSS). Confirm the limit and the conditions for your site in the Regulations and in your ECM approval.
 
@@ -55,4 +55,4 @@ Treatment plants for silty water work within a capacity. A heavy storm, a failed
 
 BluGraph's TSS and CCTV solution reports a reading and a picture together every 5 minutes, with alerts by SMS and email.
 
-*ECM requirements: PUB, Earth Control Measures, read in December 2026.*
+*Source: published compliance requirements for Earth Control Measures in Singapore, read in December 2026.*

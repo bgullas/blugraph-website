@@ -28,10 +28,10 @@ Outdoors in the sun, the index is weighted 70 percent wet bulb, 20 percent globe
 
 ## What Singapore requires
 
-The Ministry of Manpower (MOM) sets heat stress measures for outdoor work, defined as work done primarily in the open without permanent shade. In summary, as published by MOM:
+Singapore's compliance requirements set heat stress measures for outdoor work, defined as work done primarily in the open without permanent shade. In summary:
 
 - **Monitor WBGT every hour** during work hours, especially in the hotter parts of the day.
-- **On-site WBGT meters are required** for construction sites with a contract sum of S$5 million or more, for shipyards and for the process industries. Other workplaces are referred to the readings in NEA's myENV app.
+- **On-site WBGT meters are required** for construction sites with a contract sum of S$5 million or more, for shipyards and for the process industries. Other workplaces are referred to the officially published readings.
 - **Acclimatise** workers who are new to Singapore or returning from leave of more than a week, over at least 7 days.
 - **Rest breaks** are tied to WBGT, as shown below.
 
@@ -42,13 +42,13 @@ The Ministry of Manpower (MOM) sets heat stress measures for outdoor work, defin
 | 32 °C and above | Hourly rest breaks of at least 10 minutes |
 | 33 °C and above | Hourly rest breaks of at least 15 minutes, with longer rest as WBGT rises |
 
-Other measures include cool drinking water near work areas, heat stress training, suitable clothing, and cold water or ice packs on standby for emergencies. Always check MOM's website for the current requirements.
+Other measures include cool drinking water near work areas, heat stress training, suitable clothing, and cold water or ice packs on standby for emergencies. Always check the official guidance for the current requirements.
 
 ## Why the reading must come from the site
 
 WBGT changes over short distances. An open deck in full sun, a shaded bay and a spot beside a hot wall can differ by more than the 1 degree that separates one rest rule from the next. A reading from a weather station some kilometres away describes that station.
 
-Guidance from the Workplace Safety and Health Council sets out what a WBGT meter should measure and states that meters should be calibrated annually.
+Official guidance sets out what a WBGT meter should measure and states that meters should be calibrated annually.
 
 ## Why hourly rounds are hard to keep
 
@@ -69,4 +69,4 @@ A fixed station that measures continuously removes that task. It records WBGT ev
 
 The BluGraph WBGT station measures at the work site every 5 minutes on solar power, with an optional display or beacon at the work area.
 
-*Requirements: Ministry of Manpower, Heat stress measures for outdoor work, read in December 2026.*
+*Source: published heat stress measures for outdoor work in Singapore, read in December 2026.*

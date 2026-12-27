@@ -16,20 +16,20 @@ A thunderstorm in Singapore can build in less than an hour on a clear afternoon,
 
 ## Why Singapore has so much lightning
 
-Singapore lies near the equator, with high temperatures, high humidity and abundant rainfall all year. The Meteorological Service Singapore (MSS) explains that strong heating of the ground and the sea breeze lift warm, humid air, which cools and forms tall thunderstorm clouds. Their tops can reach about 9 to 12 km.
+Singapore lies near the equator, with high temperatures, high humidity and abundant rainfall all year. Official climate records explain that strong heating of the ground and the sea breeze lift warm, humid air, which cools and forms tall thunderstorm clouds. Their tops can reach about 9 to 12 km.
 
-MSS gives these figures:
+The official records give these figures:
 
 - an average of about **167 thunderstorm days** and 176 lightning days a year
 - thunderstorms in every month, most often in the inter-monsoon periods of **April to May** and **October to November**
 - these inter-monsoon months account for more than half of the lightning strokes in a year
 - April, May and November each have about 19 to 20 thunderstorm days on average
 
-MSS describes Singapore as having one of the highest rates of lightning activity in the world. Storms come most often in the afternoon and early evening, which are the hours of school sport, training and outdoor work.
+Singapore is described as having one of the highest rates of lightning activity in the world. Storms come most often in the afternoon and early evening, which are the hours of school sport, training and outdoor work.
 
 ## Types of lightning
 
-MSS describes three types.
+Meteorologists describe three types.
 
 | Type | Where it happens | Notes |
 |---|---|---|
@@ -37,7 +37,7 @@ MSS describes three types.
 | Inter-cloud | Between two clouds | The least common; often comes before cloud-to-ground lightning |
 | Cloud-to-ground | From the cloud to the earth | About 20 percent of all lightning, and the most dangerous |
 
-Two facts from MSS matter for safety. Most strokes fall within 5 to 6 km of the thunderstorm cloud. And a "bolt from the blue" can strike more than 10 km from the cloud, when there is no storm overhead. Blue sky above you is not proof of safety.
+Two facts matter for safety. Most strokes fall within 5 to 6 km of the thunderstorm cloud. And a "bolt from the blue" can strike more than 10 km from the cloud, when there is no storm overhead. Blue sky above you is not proof of safety.
 
 ## How lightning harms people
 
@@ -102,4 +102,4 @@ BluLight is BluGraph's turnkey lightning risk warning system.
 
 BluGraph designs the system for the site, installs it, trains the staff and maintains it for the contract term.
 
-*Climate and lightning figures: Meteorological Service Singapore, weather.gov.sg, read in December 2026.*
+*Climate and lightning figures: official climate records for Singapore, read in December 2026.*

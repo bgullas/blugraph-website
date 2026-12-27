@@ -14,11 +14,11 @@ related:
 
 Factories that discharge used water from their processes into the public sewer must keep it within set limits. Acidic or alkaline water corrodes sewers and upsets the treatment works downstream, and the effect begins the moment the water leaves the premises.
 
-## What PUB requires, in outline
+## The compliance requirements, in outline
 
-PUB publishes the requirements for trade effluent discharged into the public sewerage system. In summary:
+Singapore has published compliance requirements for trade effluent discharged into the public sewerage system. In summary:
 
-- Trade premises must obtain a Written Approval from PUB before discharging.
+- Trade premises must obtain a written approval from the authority before discharging.
 - The effluent must comply with the limits in the Sewerage and Drainage (Trade Effluent) Regulations at all times.
 
 Some of the main limits at the point of entry to the public sewer:
@@ -32,7 +32,7 @@ Some of the main limits at the point of entry to the public sewer:
 | Total Suspended Solids | 400 mg/L |
 | Total Dissolved Solids | 3,000 mg/L |
 
-The full list covers many other substances and metals. Check PUB's current requirements and the conditions in your own Written Approval.
+The full list covers many other substances and metals. Check the current requirements and the conditions in your own written approval.
 
 ## pH is the parameter that moves fastest
 
@@ -68,4 +68,4 @@ In the better design, the gateway beside the sensor reads pH every few seconds, 
 
 BluGraph's trade effluent solution uses the BLU EDGE Relay Gateway to check limits at the site and switch the shut-off by relay, with pH, flow and gate position recorded on the BluLog platform.
 
-*Requirements: PUB, Requirements for discharge of trade effluent into the public sewerage system, last updated 18 September 2025.*
+*Source: published requirements for discharge of trade effluent into the public sewerage system, version of September 2025.*

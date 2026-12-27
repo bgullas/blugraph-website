@@ -1,7 +1,7 @@
 ---
 layout: ../../layouts/Post.astro
-title: 'Construction noise limits in Singapore: what NEA requires and how to stay inside them'
-summary: The National Environment Agency sets noise limits for construction sites by building type, time of day and averaging period. This guide explains the limits, the no-work rule and the monitoring requirement, with example charts.
+title: 'Construction noise limits in Singapore: the compliance requirements and how to stay inside them'
+summary: Singapore's compliance requirements set noise limits for construction sites by building type, time of day and averaging period. This guide explains the limits, the no-work rule and the monitoring requirement, with example charts.
 topic: Compliance
 date: 2026-12-27
 order: 3
@@ -12,15 +12,15 @@ related:
   - { label: 'Tilt and vibration', href: '/solutions/construction/tilt/' }
 ---
 
-Construction noise in Singapore is controlled by the National Environment Agency (NEA) under the Environmental Protection and Management (Control of Noise at Construction Sites) Regulations. The rules cover construction, piling, demolition, dredging, certain road work, and loading or unloading within the site.
+Construction noise in Singapore is controlled under the Environmental Protection and Management (Control of Noise at Construction Sites) Regulations. The rules cover construction, piling, demolition, dredging, certain road work, and loading or unloading within the site.
 
-This guide summarises what NEA publishes on its construction noise control page. Always check the NEA website and the Regulations for the current rules before you plan work.
+This guide summarises the published compliance requirements. Always check the Regulations and the official guidance for the current rules before you plan work.
 
 ## Three things decide the limit
 
 1. **The type of building affected:** hospitals, schools and similar premises have the lowest limits; residential buildings within 150 m come next; other buildings have the highest.
 2. **The time:** the limits become stricter after 7 pm and again after 10 pm.
-3. **The averaging period:** each limit is an equivalent continuous level (Leq), which is the steady level that carries the same sound energy as the changing noise over the period. NEA uses Leq over 12 hours, 1 hour and 5 minutes.
+3. **The averaging period:** each limit is an equivalent continuous level (Leq), which is the steady level that carries the same sound energy as the changing noise over the period. The requirements use Leq over 12 hours, 1 hour and 5 minutes.
 
 A site must meet the long-period limit and the 5-minute limit together. The 12-hour limit controls the total noise of the day. The 5-minute limit controls short, loud events.
 
@@ -52,20 +52,20 @@ All values are in dBA.
 | 7 am to 7 pm | 75 | 90 |
 | 7 pm to 7 am | 65 | 70 |
 
-*Source: NEA, Construction Noise Control, read in December 2026.*
+*Source: published compliance requirements for construction noise in Singapore, read in December 2026.*
 
 ## The no-work rule
 
-For sites within 150 m of residential buildings or noise-sensitive premises, work is generally not allowed, unless NEA has granted a permit, during these periods:
+For sites within 150 m of residential buildings or noise-sensitive premises, work is generally not allowed, unless a permit has been granted, during these periods:
 
 - from 10 pm on Saturday to 7 am on the following Monday
 - from 10 pm on the eve of a public holiday to 7 am on the day after the public holiday
 
-NEA can permit quieter work on Sundays and public holidays under conditions, and can permit work that is in the public interest or critical to safety.
+Quieter work on Sundays and public holidays can be permitted under conditions, as can work that is in the public interest or critical to safety.
 
 ## The monitoring requirement
 
-NEA requires construction sites within 150 m of residential buildings or noise-sensitive premises, such as hospitals, schools and homes for the aged, to install noise monitoring systems. NEA states that these systems must use Class 1 noise meters and must be calibrated and serviced periodically, and that mobile phone apps are not permitted for this purpose. Larger projects near such premises must also submit a Noise Management Plan before work starts.
+The compliance requirements call for construction sites within 150 m of residential buildings or noise-sensitive premises, such as hospitals, schools and homes for the aged, to install noise monitoring systems. These systems must use Class 1 noise meters and must be calibrated and serviced periodically, and mobile phone apps are not permitted for this purpose. Larger projects near such premises must also submit a Noise Management Plan before work starts.
 
 Failure to comply with the Regulations is an offence, with a fine of up to $40,000 on conviction.
 
@@ -105,4 +105,4 @@ The BluGraph noise solution is a turnkey station built for these rules.
 
 BluGraph installs the station, calibrates and services it on a planned schedule, and keeps the data for the life of the project.
 
-> Limits and rules change. This article is a summary for planning and does not replace the Regulations or NEA's guidance.
+> Limits and rules change. This article is a summary for planning and does not replace the Regulations or the official guidance.

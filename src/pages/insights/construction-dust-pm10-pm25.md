@@ -16,7 +16,7 @@ Dust from earthworks, demolition, cutting and haul roads is one of the most comm
 
 ## What the numbers mean
 
-Airborne particles are grouped by size. The National Environment Agency (NEA) describes PM10 and PM2.5 as particles with diameters of less than 10 and 2.5 micrometres. A human hair is about 70 micrometres across.
+Airborne particles are grouped by size. PM10 and PM2.5 are particles with diameters of less than 10 and 2.5 micrometres. A human hair is about 70 micrometres across.
 
 ![Diagram comparing a human hair with large dust, PM10, PM2.5 and PM1](/img/solutions/dust/figure-3.webp)
 *Particle sizes compared.*
@@ -29,7 +29,7 @@ This difference is useful. When PM10 rises and PM2.5 stays low, the source is pr
 
 ## What to compare the readings with
 
-Singapore's ambient air quality targets, published by NEA and pegged to World Health Organization guidelines, include a 24-hour mean of 37.5 micrograms per cubic metre for PM2.5 and 50 for PM10. These describe the air of the city as a whole. They are not limits for a construction site.
+Singapore's ambient air quality targets, which are pegged to World Health Organization guidelines, include a 24-hour mean of 37.5 micrograms per cubic metre for PM2.5 and 50 for PM10. These describe the air of the city as a whole. They are not limits for a construction site.
 
 For a project, the dust limits and the actions tied to them are normally set in the contract or the environmental plan, often as an alert level and an action level on a 1-hour or 24-hour average. Check the project documents for the values that apply to you.
 
@@ -59,4 +59,4 @@ Real-time dust stations usually measure by light scattering: a laser lights the 
 
 BluGraph dust stations report PM10 and PM2.5 every 5 minutes on solar power, with alerts by SMS and email.
 
-*Targets: NEA, Air quality standards and targets in Singapore, read in December 2026.*
+*Source: published air quality standards and targets for Singapore, read in December 2026.*
