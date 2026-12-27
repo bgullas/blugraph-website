@@ -1,1 +1,5 @@
-<div class="cert"><img src="/img/bizsafe-logo.png" width="617" height="357" alt="bizSAFE" loading="lazy"><div><b>bizSAFE Level 3</b><span>Certified by the Workplace Safety and Health Council, Singapore</span></div></div>
+---
+// bizSAFE Level 3, certificate E21149, valid 16 Dec 2026 to 15 Dec 2029. Update here at renewal.
+const { full = false } = Astro.props;
+---
+<div class="cert"><img src="/img/bizsafe-logo.png" width="314" height="141" alt="bizSAFE" loading="lazy"><div><b>bizSAFE Level 3</b><span>Certified by the Workplace Safety and Health Council, Singapore</span>{full && <span>Certificate No. E21149 · Valid 16 December 2026 to 15 December 2029 · <a href="https://bizsafe.wshc.sg/statuscheck" rel="noopener">Verify with the Council</a></span>}</div></div>

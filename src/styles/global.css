@@ -261,3 +261,4 @@ a.card[class*='a-']:hover { border-color: var(--accent); }
 .cert img { height: 56px; width: auto; flex: 0 0 auto; }
 .cert b { display: block; font-size: 17px; }
 .cert span { font-size: 14px; color: var(--muted); }
+.cert span { display: block; }
