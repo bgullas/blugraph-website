@@ -1,0 +1,42 @@
+---
+import { site } from '../data/site.js';
+import { areas } from '../data/areas.js';
+const endpoint = site.formEndpoint;
+---
+<form class="form" id="quote" action={endpoint || `mailto:${site.email}`} method="post" enctype={endpoint ? undefined : 'text/plain'} data-mail={endpoint ? undefined : site.email}>
+<h2 style="font-size: 22px">Request a quote</h2>
+<div class="row">
+<label>Name<input name="name" required autocomplete="name"></label>
+<label>Company<input name="company" autocomplete="organization"></label>
+</div>
+<div class="row">
+<label>Email<input name="email" type="email" required autocomplete="email"></label>
+<label>Phone<input name="phone" type="tel" autocomplete="tel"></label>
+</div>
+<label>Application area
+<select name="area">
+{areas.map((a) => <option>{a.name}</option>)}
+<option>Not sure yet</option>
+</select>
+</label>
+<label>Solution or product (optional)<input name="interest" id="quote-interest"></label>
+<label>What do you need to measure, and where?<textarea name="message" rows="5" required></textarea></label>
+<button class="btn btn-primary" type="submit">Send request</button>
+<p class="small muted">{endpoint ? 'We use these details only to answer your request.' : 'This opens your email app with the details filled in, ready to send. We use them only to answer your request.'} <a href="/privacy/">Privacy</a></p>
+</form>
+<script>
+  const form = document.getElementById('quote');
+  const interest = new URLSearchParams(location.search).get('for');
+  const box = document.getElementById('quote-interest');
+  if (interest && box) box.value = interest;
+  const mail = form?.dataset.mail;
+  if (form && mail) {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const d = new FormData(form);
+      const lines = ['Name', 'Company', 'Email', 'Phone', 'Area', 'Interest'].map((k) => `${k}: ${d.get(k.toLowerCase()) || ''}`);
+      const body = lines.join('\n') + '\n\n' + (d.get('message') || '');
+      location.href = `mailto:${mail}?subject=${encodeURIComponent('Quote request from the website')}&body=${encodeURIComponent(body)}`;
+    });
+  }
+</script>

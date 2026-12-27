@@ -1,0 +1,37 @@
+---
+import Base from '../../layouts/Base.astro';
+import SpecTable from '../../components/SpecTable.astro';
+import Cta from '../../components/Cta.astro';
+const security = [
+  ['Data in transit', 'TLS 1.2 or later from device to cloud and from cloud to user'],
+  ['Data at rest', 'Encrypted storage'],
+  ['Device identity', 'One X.509 certificate per device, which can be revoked'],
+  ['User sign-in', 'Individual accounts with multi-factor authentication'],
+  ['Access control', 'Four user roles: Viewer, Operator, Engineer and Administrator'],
+  ['Service permissions', 'Each service can reach only the data and functions it needs'],
+  ['Network protection', 'Databases are kept in a private network behind a firewall'],
+  ['Audit log', 'Sign-ins, alarm acknowledgements, setting changes and user changes'],
+  ['Firmware', 'Signed update images, authenticated update jobs and rollback'],
+  ['Separation', 'Each project’s data is kept separate from other customers’ data'],
+];
+const data = [
+  ['Location', 'Data centres in Singapore'],
+  ['Ownership', 'The customer owns its data'],
+  ['Data retention', 'For the entire duration of the project, up to a maximum of 3 years'],
+  ['Backup', 'Redundant server collection'],
+  ['Export', 'CSV or Excel at any time; full export at the end of the contract'],
+  ['Deletion', 'Within 30 days of written confirmation that the export has been received'],
+];
+---
+<Base title="BluLog security and data" description="How BluLog protects data from device to user: TLS 1.2, a certificate per device, multi-factor sign-in, audit logs, and storage in Singapore.">
+<section class="page-hero">
+<div class="wrap stack">
+<ol class="crumbs"><li><a href="/">Home</a></li><li><a href="/platform/">Platform</a></li><li>Security and data</li></ol>
+<h1>Security and data</h1>
+<p class="lead">Data is protected at every step, from the sensor cable to the screen. Each device proves its identity with its own certificate, each user signs in with their own account, and the data stays yours.</p>
+</div>
+</section>
+<section class="section"><div class="wrap stack-lg"><h2>Security controls</h2><SpecTable head={['Control', 'Provision']} rows={security} /></div></section>
+<section class="section section-white"><div class="wrap stack-lg"><h2>Data storage</h2><SpecTable head={['Item', 'Provision']} rows={data} /></div></section>
+<Cta title="Have a security questionnaire?" text="Send it to us and we will answer it for your project." label="Contact us" />
+</Base>

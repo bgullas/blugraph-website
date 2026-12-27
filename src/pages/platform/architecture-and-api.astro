@@ -1,0 +1,70 @@
+---
+import Base from '../../layouts/Base.astro';
+import SpecTable from '../../components/SpecTable.astro';
+import Architecture from '../../components/Architecture.astro';
+import Cta from '../../components/Cta.astro';
+const services = [
+  ['Device gateway', 'Checks the identity of each device and receives its data over an encrypted connection'],
+  ['Data processing', 'Validates readings, applies calibration and detects abnormal values'],
+  ['Alarm', 'Compares readings with the alarm limits and starts notifications'],
+  ['Notification', 'Sends SMS and email to the right groups'],
+  ['Device health', 'Checks for missing data, offline devices and low battery'],
+  ['Data storage', 'Keeps raw and processed readings in separate, scalable databases'],
+  ['Reports', 'Prepares scheduled reports and data downloads'],
+  ['API', 'Gives the dashboard and customer systems secure access to the data'],
+];
+const qualities = [
+  ['Availability', 'Designed to run across separate data centres in Singapore, so that the failure of one does not stop the service. Devices keep their readings during an outage and send them when the connection returns.'],
+  ['Scalability', 'Services add capacity automatically as devices, messages and users increase. New locations are added without redesigning the platform.'],
+  ['Fault isolation', 'A fault in one service, such as reports, does not stop data collection or alarms.'],
+  ['Maintainability', 'Each service has its own version. Updates are tested first and can be returned to the previous version.'],
+  ['Interoperability', 'Works with RS485 Modbus and 4–20 mA sensors from different makers, through the gateway. Standard MQTT, HTTPS and JSON interfaces connect devices and customer systems.'],
+];
+const api = [
+  ['GET /v1/devices', 'Device list with location name, sensors and alarm limits'],
+  ['GET /v1/devices/{id}/latest', 'Latest readings, time, alarm state and quality flag'],
+  ['GET /v1/devices/{id}/readings?st=…&et=…', 'Readings between a start and end time'],
+  ['GET /v1/devices/{id}/status', 'Battery, signal, firmware and last contact'],
+  ['GET /v1/alarms?st=…&et=…', 'Alarm history with raised, acknowledged and cleared times'],
+  ['POST to your address', 'Alarm push, sent when an alarm is raised or cleared'],
+];
+const provisions = [
+  ['Security', 'HTTPS only, separate credentials for each system, optional list of permitted IP addresses'],
+  ['Time', 'Singapore time with UTC offset'],
+  ['Missed data', 'The receiving system can request any past period again'],
+  ['Test access', 'Test credentials and sample data are supplied before integration'],
+];
+const example = `{
+  "device_id": "DEV-01",
+  "time": "2027-03-01T10:15:00+08:00",
+  "sensor": "temperature",
+  "value": 28.4,
+  "unit": "degC",
+  "alarm_state": "normal",
+  "quality": "good",
+  "battery_v": 12.6
+}`;
+---
+<Base title="BluLog architecture and API" description="How BluLog is built from independent services hosted in Singapore, and the REST API that connects it to SCADA, facility and reporting systems.">
+<section class="page-hero">
+<div class="wrap stack">
+<ol class="crumbs"><li><a href="/">Home</a></li><li><a href="/platform/">Platform</a></li><li>Architecture and API</li></ol>
+<h1>Architecture and API</h1>
+<p class="lead">BluLog is built from small, independent services. Each does one job and talks to the others through controlled interfaces, so a service can be updated, scaled or restarted without stopping the rest of the platform.</p>
+</div>
+</section>
+<section class="section band-art"><div class="wrap stack-lg"><h2>Overall architecture</h2><Architecture /></div></section>
+<section class="section"><div class="wrap stack-lg"><h2>Services</h2><SpecTable head={['Service', 'What it does']} rows={services} /></div></section>
+<section class="section section-white"><div class="wrap stack-lg"><h2>Platform qualities</h2><SpecTable head={['Quality', 'How BluLog provides it']} rows={qualities} /></div></section>
+<section class="section">
+<div class="wrap stack-lg">
+<div class="stack measure"><h2>API</h2><p class="lead">The API gives your SCADA, facility or reporting system read access to sensor readings, alarms and device status. Replies are in JSON. The final field list and addresses are issued in an interface document at the project design review.</p></div>
+<SpecTable head={['Request', 'Returns']} rows={api} />
+<div class="split">
+<div class="main stack"><h3>Example reply: latest reading</h3><pre><code>{example}</code></pre></div>
+<div class="side stack"><h3>Provisions</h3><SpecTable head={['Item', 'Provision']} rows={provisions} /></div>
+</div>
+</div>
+</section>
+<Cta title="Planning an integration?" text="Tell us the receiving system and we will send the interface details." label="Contact us" />
+</Base>

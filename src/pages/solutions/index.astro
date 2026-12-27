@@ -1,0 +1,31 @@
+---
+import Base from '../../layouts/Base.astro';
+import SolutionCard from '../../components/SolutionCard.astro';
+import Icon from '../../components/Icon.astro';
+import Cta from '../../components/Cta.astro';
+import { areas } from '../../data/areas.js';
+import { solutions } from '../../data/solutions.js';
+---
+<Base title="Solutions" description={`${solutions.length} turnkey sensing solutions in six application areas, each designed, built, installed and maintained by BluGraph.`}>
+<section class="page-hero">
+<div class="wrap stack">
+<ol class="crumbs"><li><a href="/">Home</a></li><li>Solutions</li></ol>
+<h1>{solutions.length} turnkey solutions in six application areas</h1>
+<p class="lead">Each solution is a complete system: sensors, BLU EDGE hardware, the BluLog cloud, installation and maintenance. Open one to see its system picture, example charts and specifications.</p>
+<ul class="tags">{areas.map((a) => <li><a href={`#${a.id}`}>{a.name}</a></li>)}</ul>
+</div>
+</section>
+{areas.map((a, i) => (
+<section class={i % 2 ? 'section section-white' : 'section'} id={a.id} style="scroll-margin-top: 70px">
+<div class="wrap stack-lg">
+<div class="stack measure" style="gap: 8px">
+<div class={`card-head a-${a.id}`}><span class="icon-tile"><Icon name={a.id} /></span><h2><a href={a.url} style="color: inherit; text-decoration: none">{a.name}</a></h2></div>
+<p class="muted">For {a.buyer}</p>
+</div>
+<div class="row">{a.own.map((s) => <SolutionCard s={s} />)}</div>
+{a.shared.length > 0 && <p class="small muted">Also used in this area: {a.shared.map((s, k) => <>{k > 0 && ', '}<a href={s.url}>{s.name}</a></>)}</p>}
+</div>
+</section>
+))}
+<Cta title="Not sure which solution fits?" text="Describe the site and the decision the data must support. We will propose the design." />
+</Base>

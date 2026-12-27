@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site.js';
+const updated = '27 December 2026';
+---
+<Base title="Privacy" description={`How ${site.company} handles the personal data you send through this website.`}>
+<section class="page-hero">
+<div class="wrap stack">
+<ol class="crumbs"><li><a href="/">Home</a></li><li>Privacy</li></ol>
+<h1>Privacy</h1>
+<p class="lead">How {site.company} handles the personal data you send through this website. Last updated {updated}.</p>
+</div>
+</section>
+<section class="section">
+<div class="wrap stack-lg measure" style="margin-left: auto; margin-right: auto">
+<div class="stack"><h2>What this website collects</h2>
+<p>This website does not use cookies, advertising trackers or analytics scripts, and it does not ask you to create an account.</p>
+<p>We receive personal data only when you choose to contact us: by the quote form, by email or by phone. This is the data you give us, such as your name, company, email address, phone number and the details of your request.</p></div>
+<div class="stack"><h2>How we use it</h2>
+<ul>
+<li>To answer your enquiry and prepare a proposal or quotation</li>
+<li>To contact you about that enquiry</li>
+<li>To keep a record of our dealings with you, where a contract follows</li>
+</ul>
+<p>We do not sell your personal data, and we do not use it for marketing messages unless you ask to receive them.</p></div>
+<div class="stack"><h2>Who sees it</h2>
+<p>Your enquiry is read by BluGraph staff who handle sales and projects. It may be stored with the service providers we use for email and business records. We share it with others only where the law requires it or where you have agreed.</p></div>
+<div class="stack"><h2>How long we keep it</h2>
+<p>We keep enquiry details for as long as they are needed for the purpose above, or as business and legal records require, and then delete them.</p></div>
+<div class="stack"><h2>Your choices</h2>
+<p>You may ask to see the personal data we hold about you, to have it corrected, or to withdraw your consent to our use of it. We handle these requests under the Singapore Personal Data Protection Act 2012.</p>
+<p>Write to <a href={`mailto:${site.email}`}>{site.email}</a> or call <a href={site.phoneHref}>{site.phone}</a>.</p></div>
+<div class="stack"><h2>Data from BluGraph systems</h2>
+<p>This page covers this website only. Data collected by sensors and the BluLog platform for a customer project is handled under that project's contract. See <a href="/platform/security-and-data/">BluLog security and data</a>.</p></div>
+<div class="stack"><h2>Changes</h2>
+<p>If we change this page, the date at the top changes with it.</p></div>
+</div>
+</section>
+</Base>

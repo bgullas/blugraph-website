@@ -1,0 +1,11 @@
+---
+const { head, rows } = Astro.props;
+---
+<div class="table-wrap">
+<table class="t">
+<thead><tr>{head.map((h) => <th scope="col">{h}</th>)}</tr></thead>
+<tbody>
+{rows.map((r) => <tr><th scope="row">{r[0]}</th>{r.slice(1).map((c) => <td>{c}</td>)}</tr>)}
+</tbody>
+</table>
+</div>

@@ -1,0 +1,10 @@
+---
+import { site } from '../data/site.js';
+---
+<dl class="contact-list">
+<div><dt>Call</dt><dd><a href={site.phoneHref}>{site.phone}</a></dd></div>
+{site.whatsapp && <div><dt>WhatsApp</dt><dd><a href={`https://wa.me/${site.whatsapp}`}>{site.whatsappText}</a></dd></div>}
+<div><dt>Email</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd></div>
+{site.supportPhone && <div><dt>Support for existing systems, 24x7</dt><dd>{site.supportPhone}</dd></div>}
+{site.offices.map((o) => <div><dt>{o.place}</dt><dd class="plain">{o.lines.map((l) => <div>{l}</div>)}</dd></div>)}
+</dl>

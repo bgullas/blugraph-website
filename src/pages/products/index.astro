@@ -1,0 +1,38 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import Cta from '../../components/Cta.astro';
+import { products } from '../../data/products.js';
+const groups = [
+  ['Edge', 'BLU EDGE hardware', 'Gateways, loggers, nodes and expansion boards of our own design.'],
+  ['Field', 'Blu sensors and BluLight', 'Field instruments matched to the gateway, and a complete lightning warning system.'],
+];
+---
+<Base title="Products" description="BLU EDGE gateways, loggers and expansion boards, BluR, BluH and BluF sensors, and the BluLight lightning warning system.">
+<section class="page-hero">
+<div class="wrap stack">
+<ol class="crumbs"><li><a href="/">Home</a></li><li>Products</li></ol>
+<h1>Hardware built to work as one system</h1>
+<p class="lead">BLU EDGE hardware, Blu sensors and the BluLog platform are designed together. One enclosure format, one security model and one cloud, from a single drain sensor to a full network of stations.</p>
+</div>
+</section>
+{groups.map(([g, title, text], i) => (
+<section class={i % 2 ? 'section section-white' : 'section'}>
+<div class="wrap stack-lg">
+<div class="stack measure" style="gap: 8px"><h2>{title}</h2><p class="lead">{text}</p></div>
+<div class="row">
+{products.filter((p) => p.group === g).map((p) => (
+<a class="card" href={p.url}><div class="card-head"><span class="icon-tile"><Icon name={p.group} /></span><span class="mono">{p.group}</span></div><h3>{p.name}</h3><p>{p.tagline}</p><span class="more">Specifications →</span></a>
+))}
+</div>
+</div>
+</section>
+))}
+<section class="section">
+<div class="wrap stack-lg">
+<div class="stack measure" style="gap: 8px"><h2>Cloud</h2><p class="lead">Every device reports to the BluLog platform: dashboards, alarms, reports, device management and an API.</p></div>
+<div class="row"><a class="card" href="/platform/" style="flex-grow: 0"><div class="card-head"><span class="icon-tile"><Icon name="Cloud" /></span><span class="mono">Cloud</span></div><h3>BluLog platform</h3><p>IoT platform for live data, alarms, reports and system integration.</p><span class="more">BluLog →</span></a></div>
+</div>
+</section>
+<Cta title="Need a specification sheet or a sample unit?" text="Tell us the application and we will send the right documents." label="Contact us" />
+</Base>

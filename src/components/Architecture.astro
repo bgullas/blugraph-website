@@ -1,0 +1,47 @@
+---
+// Overall BluLog architecture. No vendor names: describe what each part does.
+import Icon from './Icon.astro';
+const core = [
+  ['Data processing', 'Validates readings and applies calibration'],
+  ['Alarm engine', 'Compares readings with limits'],
+  ['Notification', 'SMS and email, with escalation'],
+  ['Device health', 'Missing data, offline devices, low battery'],
+  ['Time-series storage', 'Raw and processed readings, kept apart'],
+  ['Reports', 'Scheduled reports and downloads'],
+];
+---
+<div class="arch" role="img" aria-label="BluLog architecture: field sensors connect to BLU EDGE gateways, which send encrypted data to a device gateway in the cloud. Independent services process, store and check the data and raise alarms. An API serves the dashboard, mobile access and customer systems.">
+<div class="arch-col c1">
+<div class="arch-head"><span class="icon-tile"><Icon name="Field" /></span><div><div class="mono">01 · Field</div><b>Sensors and equipment</b></div></div>
+<div class="chip">Level, flow, air, noise, energy and more</div>
+<div class="chip">RS485 Modbus · SDI-12 · 4–20 mA</div>
+<div class="chip">Relays for local action</div>
+</div>
+<div class="arch-link"><span>wired</span></div>
+<div class="arch-col c2">
+<div class="arch-head"><span class="icon-tile"><Icon name="Edge" /></span><div><div class="mono">02 · Edge</div><b>BLU EDGE gateway</b></div></div>
+<div class="chip">Reads sensors and checks limits on site</div>
+<div class="chip">Stores readings during an outage</div>
+<div class="chip">Own certificate in a secure chip</div>
+</div>
+<div class="arch-link"><span>NB-IoT / LTE-M<br>MQTT · TLS 1.2</span></div>
+<div class="arch-col c3 wide">
+<div class="arch-head"><span class="icon-tile"><Icon name="Cloud" /></span><div><div class="mono">03 · BluLog cloud</div><b>Independent services, hosted in Singapore</b></div></div>
+<div class="chip strong">Device gateway: checks each device certificate and receives its data</div>
+<div class="arch-core">{core.map(([t, d]) => <div class="chip"><b>{t}</b><span>{d}</span></div>)}</div>
+<div class="chip strong">API: secure access for the dashboard and for customer systems</div>
+</div>
+<div class="arch-link"><span>HTTPS<br>JSON</span></div>
+<div class="arch-col c4">
+<div class="arch-head"><span class="icon-tile"><Icon name="operate" /></span><div><div class="mono">04 · You</div><b>Team and systems</b></div></div>
+<div class="chip">Dashboard on PC and mobile</div>
+<div class="chip">SMS and email alerts</div>
+<div class="chip">Reports, CSV and Excel</div>
+<div class="chip">REST API and alarm push to SCADA or facility systems</div>
+</div>
+</div>
+<div class="arch-base">
+<div><b>Security at every layer</b><span>Encryption in transit and at rest, one certificate per device, four user roles, multi-factor sign-in and an audit log.</span></div>
+<div><b>Built to stay available</b><span>Runs across separate data centres. A fault in one service does not stop data collection or alarms.</span></div>
+<div><b>Managed remotely</b><span>Settings and signed firmware reach every device over the air, with return to the previous version.</span></div>
+</div>

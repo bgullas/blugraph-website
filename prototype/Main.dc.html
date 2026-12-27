@@ -1,0 +1,544 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>BluGraph website prototype</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+body{margin:0;font-family:'IBM Plex Sans',system-ui,sans-serif;color:#E6EEF9;background:#060D1A}
+a{color:#67E8F9}a:hover{color:#A5F3FC}
+h1,h2,h3{text-wrap:balance;font-family:'Sora','IBM Plex Sans',sans-serif}
+input,select,textarea,button{font:inherit}
+button{cursor:pointer}
+input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:3px solid #FBBF24;outline-offset:2px}
+.gridbg{background-image:linear-gradient(#0F1D36 1px,transparent 1px),linear-gradient(90deg,#0F1D36 1px,transparent 1px);background-size:44px 44px}
+.t{border-collapse:separate;border-spacing:0;overflow:clip;width:100%;min-width:480px;border:1px solid #1D3156;border-radius:10px;font-size:15px;line-height:1.5}
+.t th,.t td{padding:12px 16px;text-align:left;vertical-align:top;border-bottom:1px solid #1D3156}
+.t thead th{background:#0C1830;font-size:13px;color:#9FB2CC}
+.t tbody tr:last-child th,.t tbody tr:last-child td{border-bottom:0}
+@media (max-width: 860px){.arw{display:none}}
+</style>
+</helmet>
+<div style="width: 100%; display: flex; flex-direction: column">
+
+<header style="background: #060D1A; border-bottom: 1px solid #1D3156; padding: 12px 24px; position: sticky; top: 0; z-index: 5">
+<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px">
+<button type="button" onClick="{{ goTop }}" style="background: none; border: 0; padding: 8px 0; color: #FFFFFF; font-family: 'Sora', sans-serif; font-size: 22px; font-weight: 700">Blu<span style="color: #22D3EE">Graph</span></button>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 2px 6px; flex: 1 1 420px">
+<sc-for list="{{ nav }}" as="n" hint-placeholder-count="5">
+<button type="button" onClick="{{ n.go }}" style="background: none; border: 0; color: #C5D3E8; font-size: 15px; padding: 10px 10px; min-height: 44px">{{ n.label }}</button>
+</sc-for>
+</nav>
+<button type="button" onClick="{{ goContact }}" style="background: #22D3EE; color: #04121F; border: 0; font-weight: 600; padding: 12px 18px; border-radius: 6px; font-size: 15px; min-height: 44px">Request a quote</button>
+</div>
+</header>
+
+<sc-if value="{{ showHome }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column">
+
+<section id="top" class="gridbg" style="padding: 64px 24px 72px; border-bottom: 1px solid #1D3156">
+<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
+<div style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 22px">
+<div style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #67E8F9; letter-spacing: 0.08em">SENSE · CONNECT · DECIDE · ACT</div>
+<h1 style="margin: 0; font-size: clamp(34px, 5vw, 58px); line-height: 1.06; font-weight: 700; letter-spacing: -0.02em">Real-time intelligence for the physical world.</h1>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #C5D3E8; max-width: 34em">BluGraph designs, builds, deploys and operates connected sensing systems. Our own edge hardware, our own cloud and our own field team, for the full life of your project.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<button type="button" onClick="{{ goContact }}" style="background: #22D3EE; color: #04121F; border: 0; font-weight: 600; padding: 14px 22px; border-radius: 6px; min-height: 48px">Request a quote</button>
+<button type="button" onClick="{{ goSolutions }}" style="background: none; border: 1px solid #4C8DFF; color: #FFFFFF; font-weight: 600; padding: 14px 22px; border-radius: 6px; min-height: 48px">Explore 20 solutions</button>
+</div>
+</div>
+<div style="flex: 1 1 420px; min-width: 0; background: #0A1528; border: 1px solid #1D3156; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: baseline"><div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #67E8F9; letter-spacing: 0.06em">BLULOG · LIVE VIEW</div><div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #9FB2CC">Simulated data</div></div>
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-wrap: wrap">
+<div><div style="font-size: 14px; color: #9FB2CC">{{ hero.label }}</div><div style="font-family: 'IBM Plex Mono', monospace; font-size: 38px; font-weight: 500; font-variant-numeric: tabular-nums">{{ hero.value }} <span style="font-size: 18px; color: #9FB2CC">{{ hero.unit }}</span></div></div>
+<div style="font-size: 13px; font-weight: 600; padding: 5px 14px; border-radius: 999px; background: {{ hero.sbg }}; color: {{ hero.sfg }}">{{ hero.state }}</div>
+</div>
+<svg viewBox="0 0 600 200" role="img" aria-label="Live chart of simulated water level against its alert and alarm limits" style="width: 100%; height: auto; display: block; background: #060D1A; border-radius: 8px">
+<line x1="0" x2="600" y1="{{ hero.l2y }}" y2="{{ hero.l2y }}" stroke="#FB7185" stroke-width="1.5" stroke-dasharray="6 6"></line>
+<line x1="0" x2="600" y1="{{ hero.l1y }}" y2="{{ hero.l1y }}" stroke="#FBBF24" stroke-width="1.5" stroke-dasharray="6 6"></line>
+<polygon points="{{ hero.area }}" fill="#22D3EE" fill-opacity="0.12"></polygon>
+<polyline points="{{ hero.pts }}" fill="none" stroke="#22D3EE" stroke-width="2.5" stroke-linejoin="round"></polyline>
+<circle cx="600" cy="{{ hero.lastY }}" r="5" fill="#22D3EE"></circle>
+</svg>
+<div style="display: flex; flex-wrap: wrap; gap: 6px 16px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #C5D3E8">
+<sc-for list="{{ hero.limits }}" as="l" hint-placeholder-count="2"><div><span aria-hidden="true" style="color: {{ l.color }}">- - </span>{{ l.text }}</div></sc-for>
+</div>
+</div>
+</div>
+</section>
+
+<section aria-label="At a glance" style="background: #0A1528; border-bottom: 1px solid #1D3156; padding: 28px 24px">
+<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 20px 32px">
+<div style="flex: 1 1 200px"><div style="font-family: 'Sora', sans-serif; font-size: 30px; font-weight: 700; color: #22D3EE">20</div><div style="color: #9FB2CC; font-size: 15px">turnkey solutions</div></div>
+<div style="flex: 1 1 200px"><div style="font-family: 'Sora', sans-serif; font-size: 30px; font-weight: 700; color: #22D3EE">6</div><div style="color: #9FB2CC; font-size: 15px">application areas</div></div>
+<div style="flex: 1 1 200px"><div style="font-family: 'Sora', sans-serif; font-size: 30px; font-weight: 700; color: #22D3EE">24x7</div><div style="color: #9FB2CC; font-size: 15px">operations and support</div></div>
+<div style="flex: 1 1 200px"><div style="font-family: 'Sora', sans-serif; font-size: 30px; font-weight: 700; color: #22D3EE">1</div><div style="color: #9FB2CC; font-size: 15px">accountable provider, end to end</div></div>
+</div>
+</section>
+
+<section id="solutions" style="padding: 72px 24px; scroll-margin-top: 70px">
+<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 10px; max-width: 46em">
+<h2 style="margin: 0; font-size: 34px; letter-spacing: -0.01em">Solutions by application area</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.55; color: #C5D3E8">Choose your area, then open a solution to see its block diagram, a live view and its specifications.</p>
+</div>
+<div role="group" aria-label="Application areas" style="display: flex; flex-wrap: wrap; gap: 10px">
+<sc-for list="{{ areas }}" as="a" hint-placeholder-count="6">
+<button type="button" onClick="{{ a.pick }}" aria-pressed="{{ a.pressed }}" style="min-height: 44px; padding: 10px 16px; border-radius: 999px; font-weight: 600; font-size: 15px; background: {{ a.bg }}; color: {{ a.fg }}; border: 1px solid {{ a.bd }}">{{ a.name }}</button>
+</sc-for>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<h3 style="margin: 0; font-size: 22px">{{ areaName }}</h3>
+<p style="margin: 0; color: #9FB2CC; font-size: 15px">For {{ areaBuyer }}</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 16px">
+<sc-for list="{{ cards }}" as="s" hint-placeholder-count="4">
+<button type="button" onClick="{{ s.open }}" style="flex: 1 1 260px; min-width: 0; text-align: left; color: #E6EEF9; border: 1px solid #1D3156; border-radius: 10px; padding: 20px; display: flex; flex-direction: column; gap: 8px; background: #0A1528">
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #67E8F9">{{ s.code }}</span>
+<span style="font-family: 'Sora', sans-serif; font-weight: 600; font-size: 18px">{{ s.name }}</span>
+<span style="font-size: 14px; line-height: 1.5; color: #C5D3E8">{{ s.promise }}</span>
+<span style="font-size: 14px; font-weight: 600; color: #67E8F9; margin-top: auto; padding-top: 6px">Open solution</span>
+</button>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section id="live" style="background: #0A1528; border-top: 1px solid #1D3156; border-bottom: 1px solid #1D3156; padding: 72px 24px; scroll-margin-top: 70px">
+<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 10px; max-width: 46em">
+<h2 style="margin: 0; font-size: 34px; letter-spacing: -0.01em">See every site as it happens</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.55; color: #C5D3E8">BluLog draws each reading against its limits and alerts your team the moment one is crossed. These charts run on simulated data.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 16px">
+<sc-for list="{{ liveCards }}" as="c" hint-placeholder-count="3">
+<div style="flex: 1 1 320px; min-width: 0; background: #060D1A; border: 1px solid #1D3156; border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; gap: 10px; align-items: center; flex-wrap: wrap"><div style="font-size: 14px; color: #9FB2CC">{{ c.label }}</div><div style="font-size: 12px; font-weight: 600; padding: 4px 12px; border-radius: 999px; background: {{ c.sbg }}; color: {{ c.sfg }}">{{ c.state }}</div></div>
+<div style="font-family: 'IBM Plex Mono', monospace; font-size: 30px; font-variant-numeric: tabular-nums">{{ c.value }} <span style="font-size: 15px; color: #9FB2CC">{{ c.unit }}</span></div>
+<svg viewBox="0 0 600 200" aria-hidden="true" style="width: 100%; height: auto; display: block">
+<line x1="0" x2="600" y1="{{ c.l2y }}" y2="{{ c.l2y }}" stroke="#FB7185" stroke-width="2" stroke-dasharray="6 6"></line>
+<line x1="0" x2="600" y1="{{ c.l1y }}" y2="{{ c.l1y }}" stroke="#FBBF24" stroke-width="2" stroke-dasharray="6 6"></line>
+<polygon points="{{ c.area }}" fill="#22D3EE" fill-opacity="0.12"></polygon>
+<polyline points="{{ c.pts }}" fill="none" stroke="#22D3EE" stroke-width="3" stroke-linejoin="round"></polyline>
+</svg>
+<button type="button" onClick="{{ c.open }}" style="align-self: flex-start; background: none; border: 0; padding: 10px 0; color: #67E8F9; font-weight: 600; font-size: 14px; min-height: 44px">{{ c.name }}</button>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section id="services" style="padding: 72px 24px; scroll-margin-top: 70px">
+<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 10px; max-width: 46em">
+<h2 style="margin: 0; font-size: 34px; letter-spacing: -0.01em">One provider, from first drawing to the last day of the contract</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.55; color: #C5D3E8">You do not have to join a sensor vendor, a telemetry vendor, a software vendor and an installer. BluGraph is accountable for all four stages.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 16px">
+<div style="flex: 1 1 250px; min-width: 0; border-top: 2px solid #22D3EE; background: #0A1528; border-radius: 0 0 10px 10px; padding: 22px; display: flex; flex-direction: column; gap: 10px"><div style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #67E8F9">STAGE 1</div><h3 style="margin: 0; font-size: 20px">Design and architecture</h3><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #C5D3E8">Site survey, sensor selection, power and communications design, structure design and interface documents.</p></div>
+<div style="flex: 1 1 250px; min-width: 0; border-top: 2px solid #22D3EE; background: #0A1528; border-radius: 0 0 10px 10px; padding: 22px; display: flex; flex-direction: column; gap: 10px"><div style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #67E8F9">STAGE 2</div><h3 style="margin: 0; font-size: 20px">Supply and build</h3><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #C5D3E8">Our own BLU EDGE gateways and loggers, sensors, panel assembly, a bench test record for each unit, and cloud set-up.</p></div>
+<div style="flex: 1 1 250px; min-width: 0; border-top: 2px solid #22D3EE; background: #0A1528; border-radius: 0 0 10px 10px; padding: 22px; display: flex; flex-direction: column; gap: 10px"><div style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #67E8F9">STAGE 3</div><h3 style="margin: 0; font-size: 20px">Install and commission</h3><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #C5D3E8">Method statements, safe work procedures, station installation, calibration, acceptance testing and user training.</p></div>
+<div style="flex: 1 1 250px; min-width: 0; border-top: 2px solid #22D3EE; background: #0A1528; border-radius: 0 0 10px 10px; padding: 22px; display: flex; flex-direction: column; gap: 10px"><div style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #67E8F9">STAGE 4</div><h3 style="margin: 0; font-size: 20px">Operate and maintain</h3><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #C5D3E8">24x7 operations and support, scheduled maintenance, over-the-air updates, reports, and data export when the contract ends.</p></div>
+</div>
+</div>
+</section>
+
+<section id="products" style="background: #0A1528; border-top: 1px solid #1D3156; border-bottom: 1px solid #1D3156; padding: 72px 24px; scroll-margin-top: 70px">
+<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 10px; max-width: 46em">
+<h2 style="margin: 0; font-size: 34px; letter-spacing: -0.01em">Our own edge hardware and our own cloud</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.55; color: #C5D3E8">Every solution runs on the same stack, so a fault has one owner and an upgrade reaches every site.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 16px">
+<div style="flex: 1 1 340px; min-width: 0; background: #060D1A; border: 1px solid #1D3156; border-radius: 12px; padding: 26px; display: flex; flex-direction: column; gap: 12px">
+<div style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #67E8F9">EDGE</div>
+<h3 style="margin: 0; font-size: 22px">BLU EDGE gateways and loggers</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #C5D3E8">Industrial IoT gateways, battery and solar loggers, and stackable input and relay boards on one DIN-rail format.</p>
+<ul style="margin: 0; padding-left: 20px; font-size: 15px; line-height: 1.7">
+<li>NB-IoT and LTE-M with dual-SIM changeover, LoRa, Wi-Fi and GNSS</li>
+<li>RS485 Modbus, SDI-12, 4–20 mA, RS-232 and 230 VAC relays</li>
+<li>Readings stored during an outage and sent when the network returns</li>
+<li>TLS 1.2 and one X.509 certificate per device</li>
+</ul>
+</div>
+<div style="flex: 1 1 340px; min-width: 0; background: #060D1A; border: 1px solid #1D3156; border-radius: 12px; padding: 26px; display: flex; flex-direction: column; gap: 12px">
+<div style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #67E8F9">CLOUD</div>
+<h3 style="margin: 0; font-size: 22px">BluLog platform</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #C5D3E8">Dashboards, alarms, reports and device management, hosted on AWS in Singapore.</p>
+<ul style="margin: 0; padding-left: 20px; font-size: 15px; line-height: 1.7">
+<li>Three alarm levels with SMS and email, and escalation if nobody acknowledges</li>
+<li>Scheduled reports and CSV or Excel export</li>
+<li>REST API and alarm push to your SCADA or facility system</li>
+<li>Four user roles, multi-factor sign-in and an audit log</li>
+</ul>
+</div>
+<div style="flex: 1 1 340px; min-width: 0; background: #060D1A; border: 1px solid #1D3156; border-radius: 12px; padding: 26px; display: flex; flex-direction: column; gap: 12px">
+<div style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #67E8F9">FIELD</div>
+<h3 style="margin: 0; font-size: 22px">Blu sensors and BluLight</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #C5D3E8">Field instruments matched to the gateway, and a complete lightning warning system.</p>
+<ul style="margin: 0; padding-left: 20px; font-size: 15px; line-height: 1.7">
+<li>BluR radar level sensors</li>
+<li>BluH submersible level transmitter</li>
+<li>BluF radar flow meter</li>
+<li>BluLight lightning warning with lights, siren and SMS</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<section id="contact" style="padding: 72px 24px; scroll-margin-top: 70px">
+<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 40px">
+<div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<h2 style="margin: 0; font-size: 34px; letter-spacing: -0.01em">Talk to BluGraph</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.55; color: #C5D3E8">Tell us what you need to measure and where. We reply within one working day.</p>
+<div style="display: flex; flex-direction: column; gap: 14px; font-size: 16px">
+<div><div style="font-size: 13px; color: #9FB2CC">Call</div><a href="tel:+6565688211" style="font-weight: 600; text-decoration: none">+65 6568 8211</a></div>
+<div><div style="font-size: 13px; color: #9FB2CC">WhatsApp</div><div style="font-weight: 600">[WHATSAPP NUMBER]</div></div>
+<div><div style="font-size: 13px; color: #9FB2CC">Email</div><a href="mailto:contact@blugraph.com" style="font-weight: 600; text-decoration: none">contact@blugraph.com</a></div>
+<div><div style="font-size: 13px; color: #9FB2CC">Support for existing systems, 24x7</div><div style="font-weight: 600">[SUPPORT NUMBER]</div></div>
+<div><div style="font-size: 13px; color: #9FB2CC">Singapore</div><div>#09-24 Ark@Gambas, Singapore 757087</div></div>
+<div><div style="font-size: 13px; color: #9FB2CC">India</div><div>Whitefield, Bengaluru 560066</div></div>
+</div>
+</div>
+<div style="flex: 1 1 440px; min-width: 0; background: #0A1528; border: 1px solid #1D3156; border-radius: 12px; padding: 28px">
+<sc-if value="{{ showForm }}" hint-placeholder-val="{{ true }}">
+<form onSubmit="{{ submit }}" style="display: flex; flex-direction: column; gap: 16px">
+<h3 style="margin: 0; font-size: 22px">Request a quote</h3>
+<div style="display: flex; flex-wrap: wrap; gap: 16px">
+<label for="q-name" style="flex: 1 1 180px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500">Name<input id="q-name" required autocomplete="name" style="padding: 12px; border: 1px solid #3A557F; border-radius: 6px; font-size: 16px; background: #060D1A; color: #E6EEF9"></label>
+<label for="q-company" style="flex: 1 1 180px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500">Company<input id="q-company" autocomplete="organization" style="padding: 12px; border: 1px solid #3A557F; border-radius: 6px; font-size: 16px; background: #060D1A; color: #E6EEF9"></label>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 16px">
+<label for="q-email" style="flex: 1 1 180px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500">Email<input id="q-email" type="email" required autocomplete="email" style="padding: 12px; border: 1px solid #3A557F; border-radius: 6px; font-size: 16px; background: #060D1A; color: #E6EEF9"></label>
+<label for="q-phone" style="flex: 1 1 180px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500">Phone<input id="q-phone" type="tel" autocomplete="tel" style="padding: 12px; border: 1px solid #3A557F; border-radius: 6px; font-size: 16px; background: #060D1A; color: #E6EEF9"></label>
+</div>
+<label for="q-area" style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500">Application area<select id="q-area" style="padding: 12px; border: 1px solid #3A557F; border-radius: 6px; font-size: 16px; background: #060D1A; color: #E6EEF9">
+<option>Water and flood</option><option>Construction and infrastructure</option><option>Environment and air</option><option>Buildings and facilities</option><option>Industry and utilities</option><option>Schools, campuses and secure sites</option><option>Not sure yet</option>
+</select></label>
+<label for="q-message" style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500">What do you need to measure, and where?<textarea id="q-message" rows="4" style="padding: 12px; border: 1px solid #3A557F; border-radius: 6px; font-size: 16px; resize: vertical; background: #060D1A; color: #E6EEF9"></textarea></label>
+<button type="submit" style="min-height: 48px; background: #22D3EE; color: #04121F; border: 0; border-radius: 6px; font-weight: 600; font-size: 16px">Send request</button>
+<p style="margin: 0; font-size: 13px; color: #9FB2CC">Prototype: this form does not send anything yet.</p>
+</form>
+</sc-if>
+<sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}">
+<div role="status" style="display: flex; flex-direction: column; gap: 14px">
+<h3 style="margin: 0; font-size: 22px">Thank you. This is where the confirmation appears.</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #C5D3E8">On the live site the request goes to the BluGraph sales inbox and the visitor gets an email that states the reply time. Nothing was sent from this prototype.</p>
+<button type="button" onClick="{{ reset }}" style="align-self: flex-start; min-height: 44px; padding: 10px 18px; background: none; color: #67E8F9; border: 1px solid #22D3EE; border-radius: 6px; font-weight: 600">Back to the form</button>
+</div>
+</sc-if>
+</div>
+</div>
+</section>
+
+</div>
+</sc-if>
+
+<sc-if value="{{ showSol }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column">
+
+<section class="gridbg" style="padding: 36px 24px 56px; border-bottom: 1px solid #1D3156">
+<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; font-size: 14px; color: #9FB2CC"><button type="button" onClick="{{ goSolutions }}" style="background: none; border: 1px solid #3A557F; color: #E6EEF9; border-radius: 999px; padding: 8px 14px; min-height: 44px; font-size: 14px">All solutions</button><span>{{ sol.areaName }}</span><span style="font-family: 'IBM Plex Mono', monospace; color: #67E8F9">{{ sol.code }}</span></div>
+<h1 style="margin: 0; font-size: clamp(32px, 4.6vw, 52px); line-height: 1.08; font-weight: 700; letter-spacing: -0.02em">{{ sol.name }}</h1>
+<p style="margin: 0; font-size: 21px; line-height: 1.4; color: #67E8F9; font-weight: 500; max-width: 34em">{{ sol.promise }}</p>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #C5D3E8; max-width: 44em">{{ sol.intro }}</p>
+<div><button type="button" onClick="{{ goContact }}" style="background: #22D3EE; color: #04121F; border: 0; font-weight: 600; padding: 14px 22px; border-radius: 6px; min-height: 48px">Request a quote for this solution</button></div>
+</div>
+</section>
+
+<section style="padding: 56px 24px">
+<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; flex-direction: column; gap: 8px"><h2 style="margin: 0; font-size: 28px">How the solution works</h2><p style="margin: 0; font-size: 15px; color: #9FB2CC">Example block diagram. BluGraph confirms the final design for each site.</p></div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: stretch">
+<div style="flex: 1 1 210px; min-width: 0; background: #0A1528; border: 1px solid #1D3156; border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+<div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #67E8F9">01 · IN THE FIELD</div>
+<sc-for list="{{ sol.sensors }}" as="x" hint-placeholder-count="3"><div style="border: 1px solid #3A557F; border-radius: 6px; padding: 9px 10px; font-size: 14px; background: #060D1A">{{ x.t }}</div></sc-for>
+<div style="font-size: 13px; color: #9FB2CC; margin-top: auto">{{ sol.link }}</div>
+</div>
+<div class="arw" aria-hidden="true" style="flex: 0 0 22px; display: flex; align-items: center; justify-content: center; color: #22D3EE; font-size: 22px">→</div>
+<div style="flex: 1 1 210px; min-width: 0; background: #0A1528; border: 1px solid #22D3EE; border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+<div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #67E8F9">02 · AT THE EDGE</div>
+<div style="font-family: 'Sora', sans-serif; font-weight: 600; font-size: 17px">{{ sol.edge }}</div>
+<div style="font-size: 14px; line-height: 1.5; color: #C5D3E8">{{ sol.edgeNote }}</div>
+<div style="border: 1px dashed #3A557F; border-radius: 6px; padding: 9px 10px; font-size: 13px"><span style="color: #9FB2CC">Power: </span>{{ sol.power }}</div>
+<div style="border: 1px dashed #FBBF24; border-radius: 6px; padding: 9px 10px; font-size: 13px"><span style="color: #FBBF24">On site: </span>{{ sol.local }}</div>
+</div>
+<div class="arw" aria-hidden="true" style="flex: 0 0 22px; display: flex; align-items: center; justify-content: center; color: #22D3EE; font-size: 22px">→</div>
+<div style="flex: 1 1 210px; min-width: 0; background: #0A1528; border: 1px solid #1D3156; border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+<div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #67E8F9">03 · IN THE CLOUD</div>
+<div style="font-family: 'Sora', sans-serif; font-weight: 600; font-size: 17px">BluLog platform</div>
+<div style="border: 1px solid #3A557F; border-radius: 6px; padding: 9px 10px; font-size: 14px; background: #060D1A">Limits and alarm rules</div>
+<div style="border: 1px solid #3A557F; border-radius: 6px; padding: 9px 10px; font-size: 14px; background: #060D1A">Charts, history and reports</div>
+<div style="border: 1px solid #3A557F; border-radius: 6px; padding: 9px 10px; font-size: 14px; background: #060D1A">Device health and remote updates</div>
+<div style="font-size: 13px; color: #9FB2CC; margin-top: auto">{{ sol.uplink }}</div>
+</div>
+<div class="arw" aria-hidden="true" style="flex: 0 0 22px; display: flex; align-items: center; justify-content: center; color: #22D3EE; font-size: 22px">→</div>
+<div style="flex: 1 1 210px; min-width: 0; background: #0A1528; border: 1px solid #1D3156; border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+<div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #67E8F9">04 · YOUR TEAM AND SYSTEMS</div>
+<div style="border: 1px solid #3A557F; border-radius: 6px; padding: 9px 10px; font-size: 14px; background: #060D1A">SMS and email alerts, with escalation</div>
+<div style="border: 1px solid #3A557F; border-radius: 6px; padding: 9px 10px; font-size: 14px; background: #060D1A">Dashboard on PC and mobile</div>
+<div style="border: 1px solid #3A557F; border-radius: 6px; padding: 9px 10px; font-size: 14px; background: #060D1A">Scheduled reports, CSV and Excel</div>
+<div style="border: 1px solid #3A557F; border-radius: 6px; padding: 9px 10px; font-size: 14px; background: #060D1A">REST API to your own system</div>
+</div>
+</div>
+</div>
+</section>
+
+<section style="background: #0A1528; border-top: 1px solid #1D3156; border-bottom: 1px solid #1D3156; padding: 56px 24px">
+<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 32px">
+<div style="flex: 1.5 1 480px; min-width: 0; background: #060D1A; border: 1px solid #1D3156; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: baseline"><h2 style="margin: 0; font-size: 22px">Live view</h2><div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #9FB2CC">Simulated data · example limits</div></div>
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-wrap: wrap">
+<div><div style="font-size: 14px; color: #9FB2CC">{{ g.label }}</div><div style="font-family: 'IBM Plex Mono', monospace; font-size: 40px; font-weight: 500; font-variant-numeric: tabular-nums">{{ g.value }} <span style="font-size: 18px; color: #9FB2CC">{{ g.unit }}</span></div></div>
+<div style="font-size: 13px; font-weight: 600; padding: 5px 14px; border-radius: 999px; background: {{ g.sbg }}; color: {{ g.sfg }}">{{ g.state }}</div>
+</div>
+<div style="display: flex; gap: 8px; align-items: stretch">
+<div style="display: flex; flex-direction: column; justify-content: space-between; font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #9FB2CC; text-align: right; padding: 2px 0"><span>{{ g.max }}</span><span>{{ g.min }}</span></div>
+<svg viewBox="0 0 600 200" role="img" aria-label="Live chart of simulated readings for this solution against example limits" style="flex: 1 1 auto; min-width: 0; height: auto; display: block; border-left: 1px solid #3A557F; border-bottom: 1px solid #3A557F">
+<line x1="0" x2="600" y1="{{ g.l2y }}" y2="{{ g.l2y }}" stroke="#FB7185" stroke-width="1.5" stroke-dasharray="6 6"></line>
+<line x1="0" x2="600" y1="{{ g.l1y }}" y2="{{ g.l1y }}" stroke="#FBBF24" stroke-width="1.5" stroke-dasharray="6 6"></line>
+<polygon points="{{ g.area }}" fill="#22D3EE" fill-opacity="0.12"></polygon>
+<polyline points="{{ g.pts }}" fill="none" stroke="#22D3EE" stroke-width="2.5" stroke-linejoin="round"></polyline>
+<circle cx="600" cy="{{ g.lastY }}" r="5" fill="#22D3EE"></circle>
+</svg>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px 16px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #C5D3E8">
+<sc-for list="{{ g.limits }}" as="l" hint-placeholder-count="2"><div><span aria-hidden="true" style="color: {{ l.color }}">- - </span>{{ l.text }}</div></sc-for>
+<div style="color: #9FB2CC">Last 40 readings, newest on the right</div>
+</div>
+</div>
+<div style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font-size: 22px">What you get</h2>
+<sc-for list="{{ sol.benefits }}" as="b" hint-placeholder-count="5">
+<div style="border-bottom: 1px solid #1D3156; padding-bottom: 12px"><div style="font-weight: 600">{{ b.h }}</div><div style="font-size: 15px; line-height: 1.5; color: #C5D3E8; margin-top: 2px">{{ b.t }}</div></div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section style="padding: 56px 24px">
+<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 40px">
+<div style="flex: 1.5 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; font-size: 28px">Key specifications</h2>
+<p style="margin: 0; font-size: 15px; color: #9FB2CC">Standard design. The full specification is in the solution brief.</p>
+<div style="overflow-x: auto">
+<table class="t">
+<thead><tr><th scope="col" style="width: 32%">Item</th><th scope="col" style="width: 68%">Standard design</th></tr></thead>
+<tbody>
+<sc-for list="{{ sol.specs }}" as="r" hint-placeholder-count="5"><tr><th scope="row">{{ r.k }}</th><td>{{ r.v }}</td></tr></sc-for>
+</tbody>
+</table>
+</div>
+</div>
+<div style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 10px"><h3 style="margin: 0; font-size: 20px">Where it is used</h3><p style="margin: 0; font-size: 15px; line-height: 1.65; color: #C5D3E8">{{ sol.uses }}</p></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><h3 style="margin: 0; font-size: 20px">Delivered turnkey</h3>
+<ol style="margin: 0; padding-left: 20px; font-size: 15px; line-height: 1.75; color: #C5D3E8">
+<li>Site study and design</li><li>Build and bench test</li><li>Install and commission</li><li>Train and hand over</li><li>Maintain and support for the contract term</li>
+</ol></div>
+</div>
+</div>
+</section>
+
+<section style="background: #0A1528; border-top: 1px solid #1D3156; padding: 40px 24px">
+<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between">
+<button type="button" onClick="{{ prev }}" style="flex: 1 1 240px; text-align: left; background: #060D1A; border: 1px solid #1D3156; color: #E6EEF9; border-radius: 10px; padding: 16px; min-height: 48px"><span style="display: block; font-size: 12px; color: #9FB2CC">Previous solution</span><span style="font-weight: 600">{{ prevName }}</span></button>
+<button type="button" onClick="{{ goContact }}" style="flex: 0 1 auto; background: #22D3EE; color: #04121F; border: 0; font-weight: 600; padding: 14px 22px; border-radius: 6px; min-height: 48px">Request a quote</button>
+<button type="button" onClick="{{ next }}" style="flex: 1 1 240px; text-align: right; background: #060D1A; border: 1px solid #1D3156; color: #E6EEF9; border-radius: 10px; padding: 16px; min-height: 48px"><span style="display: block; font-size: 12px; color: #9FB2CC">Next solution</span><span style="font-weight: 600">{{ nextName }}</span></button>
+</div>
+</section>
+
+</div>
+</sc-if>
+
+<footer style="border-top: 1px solid #1D3156; color: #9FB2CC; padding: 32px 24px">
+<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 12px 40px; justify-content: space-between; font-size: 14px">
+<div style="display: flex; flex-direction: column; gap: 4px"><div style="color: #FFFFFF; font-family: 'Sora', sans-serif; font-weight: 700; font-size: 18px">BluGraph</div><div>BluGraph Technologies Pte Ltd</div></div>
+<div>Singapore · Bengaluru · contact@blugraph.com</div>
+</div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1360,"height":4400}}'>
+class Component extends DCLogic {
+componentDidMount() {
+this._mq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+this._timer = setInterval(() => { if (!(this._mq && this._mq.matches)) this.setState({ t: (this.state.t || 0) + 1 }); }, 1500);
+}
+componentWillUnmount() { clearInterval(this._timer); }
+areasData() {
+return [
+['water', 'Water and flood', 'water agencies, drainage contractors, and reservoir and floating solar operators'],
+['construction', 'Construction and infrastructure', 'main contractors, environmental officers and geotechnical consultants'],
+['environment', 'Environment and air', 'agencies, landfill and waste operators, and estate managers'],
+['buildings', 'Buildings and facilities', 'facility managers, and data centre and cold chain operators'],
+['industry', 'Industry and utilities', 'plant and compliance managers'],
+['schools', 'Schools, campuses and secure sites', 'school operations managers, and condominium and site managers']
+];
+}
+solData() {
+if (this._d) return this._d;
+const GW = 'BLU EDGE gateway', SOLAR = 'Solar panel and 12 V battery; mains possible', UP = 'NB-IoT / LTE-M, dual SIM, TLS 1.2';
+const GWSPEC = ['Gateway', 'BLU EDGE: NB-IoT and LTE-M, dual SIM, TLS 1.2 encryption, over-the-air updates'];
+const S = (id, area, name, promise, intro, uses, benefits, sensors, o, m, specs) => ({ id, area, name, promise, intro, uses, benefits, sensors,
+edge: o.edge || GW, edgeNote: o.note || 'Reads the sensors, checks limits and stores readings if the network is down.', power: o.power || SOLAR, local: o.local || 'Status lights; optional siren or display', link: o.link || 'RS485 Modbus', uplink: o.up || UP,
+m: { label: m[0], unit: m[1], base: m[2], amp: m[3], min: m[4], max: m[5], dec: m[6], limits: m[7] || [], dir: m[8] || 1 }, specs });
+this._d = [
+S('flood', 'water', 'Flood and drain level', 'Turnkey water level stations with SMS and email alarms', 'Drains, canals and tunnels can fill within minutes during heavy rain. The station measures the water level day and night and raises an alarm as soon as it reaches a set level.', 'Roadside drains, canals and rivers, tidal drains, culverts, deep drainage tunnels and shafts, detention ponds and tanks, low-lying roads and underpasses, construction sites and industrial estates.',
+['Early warning|Three alarm levels show how serious the rise is.', 'Two ways to measure|BluR radar from above and BluH hydrostatic in the water, alone or together.', 'Roadside drains to deep tunnels|The same gateway and platform for every site.', 'Works on its own|Solar power, battery and cellular data.', 'A record of every event|Level history for reports and drainage studies.'],
+['BluR-6 or BluR-3 radar level sensor', 'BluH hydrostatic level transmitter', 'Optional rain gauge'], { local: 'Optional siren and flashing light by relay' },
+['Water level', 'm', 1.35, 0.95, 0, 3, 2, [['Alert', 1.5], ['Alarm', 2.25]]],
+[['Level sensors', 'BluR-6 or BluR-3 radar, BluH level transmitter, or both together'], ['Installed accuracy', '±1 cm with BluR-6, after an on-site level reference'], ['Level check', 'Every 15 seconds, or longer to save power'], ['Reporting', 'Every 1 to 15 minutes. Alarms are sent at once.'], GWSPEC, ['Enclosure', 'Lockable, weatherproof, IP65 steel enclosure']]),
+S('flow', 'water', 'Hydrometric and flow', 'Turnkey flow stations using radar, ADCP and ultrasonic Doppler', 'One station gives level, speed, flow and total volume, with the measuring method chosen for the channel.', 'Stormwater drains and canals, rivers and streams, reservoir inflow and outflow, tidal channels, culverts and tunnels, sewers and partly filled pipes, irrigation channels, and discharge from construction and industrial sites.',
+['The right method for each site|Three ways to measure, on one platform.', 'Level, speed, flow and volume|All from one station.', 'Reverse and tidal flow|Measured with an ADCP or ultrasonic Doppler.', 'Early alerts|For high level or high flow.', 'Works on its own|Solar power, battery and cellular data.'],
+['BluF radar flow meter', 'ADCP on the wall or bed', 'Ultrasonic Doppler in pipes'], {},
+['Flow', 'm³/s', 2.4, 1.5, 0, 6, 2, [['Alert', 3.5], ['Alarm', 4.5]]],
+[['Radar speed', '0.05 to 40 m/s, accuracy ±0.01 m/s'], ['Radar level', '0.2 to 65 m to the water, accuracy ±1 mm'], ['Flow calculation', 'Built in, for rectangle, trapezoid, U-shape and irregular channels'], ['Sensor protection', 'IP68, -40 to +85 °C'], GWSPEC]),
+S('wq', 'water', 'Water quality profiling', 'Turnkey floating stations that measure water quality from the surface to the bottom', 'A winch lowers one sonde through the water column, so layers, low oxygen and algae are seen at each depth and not only at the surface.', 'Drinking water reservoirs, lakes and ponds, floating solar sites, dams, aquaculture, and environmental studies before, during and after construction.',
+['The full picture|Layers, low oxygen and algae at each depth.', 'One sonde for all depths|Fewer sensors to buy, clean and calibrate.', 'Set to your needs|Choose the depths, the interval and up to six sensors.', 'Works on its own|Solar power, battery and cellular data, with no cables to shore.', 'Early warning|SMS and email alerts when a limit is passed.'],
+['Multi-parameter sonde, up to six sensors', 'Programmable winch', 'Floating platform with mooring'], { note: 'Drives the winch, reads the sonde at each depth and stores readings if the network is down.', local: 'Winch control on the platform' },
+['Dissolved oxygen at 2 m', 'mg/L', 6.4, 1.6, 2, 10, 1, [['Low alert', 5], ['Low alarm', 4]], -1],
+[['Floating platform', '20 modular floats, about 2.5 × 2.5 m, rated buoyancy 1,750 kgf'], ['Mooring', 'Four-point anchor mooring, calculated for the site'], ['Winch', 'Motor-driven, programmable; travel set to suit the site depth'], ['Sonde connection', 'RS485 Modbus'], GWSPEC]),
+S('weather', 'water', 'Weather and meteorology', 'Turnkey solar-powered weather stations with a rain gauge and early alerts', 'Seven measurements from one station at your own site: wind speed and direction, temperature, humidity, pressure, solar radiation and rain.', 'Reservoirs and catchments, drains and flood-prone areas, construction sites and cranes, ports and coastal sites, solar farms, farms and parks, smart buildings and estates, schools, sports fields and research sites.',
+['Local weather|Measured at your own site.', 'Seven measurements in one station|Wind, temperature, humidity, pressure, solar radiation and rain.', 'Early alerts|For heavy rain, strong wind and heat.', 'Low maintenance|The weather sensor has no moving parts.', 'Works on its own|Solar power, battery and cellular data.'],
+['All-in-one weather sensor', 'Rain gauge', 'Solar radiation sensor'], {},
+['Wind speed', 'm/s', 6, 4.5, 0, 20, 1, [['Alert', 10], ['Alarm', 14]]],
+[['Wind speed', '0 to 60 m/s, ±0.3 m/s up to 10 m/s'], ['Air temperature', '-35 to +70 °C, ±0.3 °C'], ['Relative humidity', '0 to 100% RH, ±2% RH typical'], ['Rainfall', 'Up to 635 mm per hour, 0.2 mm resolution'], ['Solar radiation', '0 to 1,600 W/m², Class C to ISO 9060:2018'], GWSPEC]),
+S('noise', 'construction', 'Noise', 'Turnkey Class 1 noise stations with hourly reports and early alerts', 'A Class 1 sound level meter reports 5-minute, 1-hour and 12-hour levels, and warns your team before a limit is passed.', 'Construction and demolition sites, factories and plant rooms, roads and railways, ports and airports, event venues, public facilities, and homes, schools and hospitals close to a noise source.',
+['Class 1 accuracy|The more accurate class in the IEC 61672-1 standard.', 'Early alerts|Your team can change the work before a limit is passed.', 'Ready-made hourly table|5-minute, 1-hour and 12-hour levels in one page.', 'Fits many noise rules|Limits, time periods and averages are set for each site.', 'Works on its own|Solar power, battery and cellular data.'],
+['Class 1 sound level meter', 'Outdoor microphone with windscreen'], {},
+['Leq 5 min', 'dBA', 66, 7.5, 50, 90, 1, [['Alert', 72], ['Limit', 75]]],
+[['Noise meter', 'Class 1 to IEC 61672-1, with a calibration certificate'], ['Measuring range', 'At least 30 to 130 dBA'], ['Resolution', '0.1 dB'], ['Reporting', 'Leq every 5 minutes; live level as often as every 5 seconds'], GWSPEC]),
+S('dust', 'construction', 'Dust', 'Turnkey real-time measurement of PM10 and PM2.5', 'Separate PM10 and PM2.5 readings every 5 minutes show when dust rises, where it comes from and when it was reduced.', 'Construction and demolition sites, tunnelling and road works, quarries and concrete plants, ports and bulk storage, waste sites, factories, and sites next to homes, schools or hospitals.',
+['Early action|An alert before dust becomes a problem.', 'Source finding|See if the dust comes from your site or from outside.', 'Proof of control|Records show when dust rose and when it was reduced.', 'Health protection|Separate readings for PM10 and PM2.5.', 'Works on its own|Solar power, battery and cellular data.'],
+['Laser particle sensor with active air flow', 'Air temperature and humidity sensor', 'Optional wind sensor'], {},
+['PM10', 'µg/m³', 72, 48, 0, 200, 0, [['Alert', 100], ['Alarm', 150]]],
+[['Method', 'Laser light scattering, with an active air flow'], ['Particles measured', 'PM10 and PM2.5. PM1 and total dust are options.'], ['Range', '0 to 1,000 µg/m³ as standard'], ['Reporting', 'Every 5 minutes as standard'], GWSPEC]),
+S('tss', 'construction', 'TSS and CCTV', 'Turnkey measurement of silty water, with site pictures', 'A TSS sensor and a camera report together every 5 minutes, so each reading can be checked against a picture.', 'Construction and earthwork sites, tunnelling and piling sites, silty water treatment plants, dredging and shore works, quarries, and factories that discharge treated water.',
+['Early warning|An alert before the water reaches 50 mg/L.', 'Proof in pictures|Each reading can be checked against a picture.', 'Day and night|White LED light for clear pictures in the dark.', 'Less manual work|Fewer water samples and site walks.', 'Clear records|Readings, pictures and alarms kept together.'],
+['Infrared TSS sensor with wiper', 'Weatherproof camera with LED light'], { up: 'NB-IoT / LTE-M for data; 4G for pictures' },
+['Total suspended solids', 'mg/L', 28, 17, 0, 80, 0, [['Alert', 40], ['Limit', 50]]],
+[['TSS sensor', 'Infrared light method, with an automatic wiper'], ['TSS range', '0 to 1,000 mg/L as standard'], ['TSS accuracy', 'Typically ±5% of the reading, after calibration with site samples'], ['Camera', 'Colour, 1280 × 720 pixels or higher, with white LED light'], ['Reporting', 'TSS and picture every 5 minutes'], GWSPEC]),
+S('tilt', 'construction', 'Tilt and vibration', 'Turnkey real-time measurement of structures, ground and machines', 'Tilt and vibration sensors report without site visits, so the team can act before small movement becomes damage.', 'Retaining walls and deep excavations, buildings and structures beside piling and demolition, and pumps, motors and fans.',
+['Early warning|Act before small movement becomes damage.', 'One platform|Tilt, vibration and site alarms in one place.', 'Less manual work|No need to visit each point for readings.', 'Works on its own|Solar power, battery and cellular data.', 'Clear records|A history of readings for owners, neighbours and engineers.'],
+['Two-axis MEMS tilt sensor', 'Three-axis geophone', 'Machine vibration sensor'], {},
+['Tilt, X axis', '°', 0.045, 0.035, 0, 0.12, 3, [['Alert', 0.08], ['Alarm', 0.1]]],
+[['Tilt sensor', 'Digital MEMS, two directions, ±15 degrees'], ['Tilt resolution', '0.001 degree or better'], ['Tilt accuracy', '±0.01 degree over the full range'], ['Vibration sensor', 'Geophone, three directions, up to 100 mm/s or more'], GWSPEC]),
+S('wbgt', 'construction', 'Heat stress (WBGT)', 'Turnkey real-time heat measurement for outdoor work', 'Wet Bulb Globe Temperature combines heat, humidity, sun and wind in one number, recorded at the work site every 5 minutes.', 'Construction sites, shipyards, process plants, ports and airports, landscaping and road works, sports grounds, schools and outdoor events.',
+['Safer work|Supervisors know when to start extra rest breaks.', 'Readings from the actual site|Not from a station far away.', 'No missed checks|WBGT is recorded every 5 minutes, without manual rounds.', 'Clear records|A history of readings and alerts for safety checks.', 'Works on its own|Solar power, battery and cellular data.'],
+['Natural wet bulb sensor', 'Black globe sensor', 'Air temperature sensor'], { local: 'Optional display or beacon at the work area' },
+['WBGT', '°C', 30.6, 1.9, 26, 35, 1, [['Alert', 31], ['Alarm', 33]]],
+[['WBGT', '10 to 50 °C, resolution 0.1 °C'], ['Globe temperature', '10 to 60 °C'], ['Standard', 'WBGT calculated as in ISO 7243, with and without sun'], ['Reporting', 'Every 5 minutes as standard'], GWSPEC]),
+S('outdoor-air', 'environment', 'Outdoor air quality', 'Turnkey solar-powered measurement of dust, haze and gases', 'Stations at your own site report particles and gases with 1-hour, 8-hour and 24-hour averages, so locations can be compared.', 'Construction and demolition sites, factories and industrial estates, ports and airports, quarries and material yards, roads and tunnels, landfills and waste plants, schools, hospitals, parks and town centres.',
+['Local readings|Know the air quality at your own site.', 'Early alerts|Control dust or protect people before levels get too high.', 'Compare locations|See which side of the site has the most dust or gas.', 'Clear records|Reports for permits, neighbours and management.', 'Works on its own|Solar power, battery and cellular data.'],
+['PM2.5 and PM10 particle sensor', 'Gas sensors: NO₂, SO₂, O₃, CO as needed', 'Optional weather sensor'], {},
+['PM2.5', 'µg/m³', 30, 20, 0, 100, 0, [['Alert', 55], ['Alarm', 75]]],
+[['PM2.5 and PM10', 'Optical particle sensor, 0 to 1,000 µg/m³'], ['Gases', 'NO₂, SO₂, O₃ and CO as needed'], ['Accuracy check', 'Compared beside a reference instrument before use'], ['Reporting', 'Every 5 minutes, with 1-hour, 8-hour and 24-hour averages'], GWSPEC]),
+S('gas', 'environment', 'Gas', 'Turnkey outdoor and indoor gas measurement with live alerts', 'Methane, hydrogen sulphide and other gases are read every 5 minutes, day and night, so the team knows before people enter an area.', 'Closed landfills, recycling and waste sites, sewage pumping stations, treatment plants, tunnels, farms, chemical stores, cold stores with ammonia, plant rooms, car parks and laboratories.',
+['Safer sites|The team knows about gas before people enter the area.', 'All-day coverage|Readings every 5 minutes, also at night and on holidays.', 'No mains power needed|Solar power and battery for outdoor stations.', 'Clear records|All readings, alarms and calibrations are saved.', 'Calibrated and maintained|BluGraph calibrates the sensors on a planned schedule.'],
+['Catalytic methane sensor', 'Electrochemical H₂S sensor', 'Other gas sensors as needed'], { power: '30 W solar panel and 12 V, 40 Ah battery', local: 'Optional beacon and sounder by relay' },
+['Methane', '% LEL', 6, 5.5, 0, 30, 1, [['Alert', 10], ['Alarm', 20]]],
+[['Methane sensor', 'Catalytic, 0 to 100% LEL, steps of 0.5% LEL'], ['Hydrogen sulphide sensor', 'Electrochemical, 0 to 100 ppm, steps of 0.1 ppm'], ['Station', 'Steel stand about 1.8 m high, on a concrete base'], ['Autonomy', 'At least 7 days without sun'], GWSPEC]),
+S('corrosivity', 'environment', 'Atmospheric corrosivity', 'Turnkey measurement to ISO 9223, with online data', 'Metal plates are exposed for a full year and weighed in a laboratory, while the station reports temperature, humidity and wetness online.', 'Reservoirs and floating solar farms, coastal and offshore structures, ports, bridges, substations, treatment plants, chemical and industrial sites, telecom towers and outdoor storage yards.',
+['Right material and coating|Choose them from measured data.', 'Formal result|A category from C1 to CX for each metal.', 'Early information|Online trends and reports during the year.', 'All seasons covered|One full year includes both monsoon seasons.', 'No mains power needed|Each station has its own solar panel and battery.'],
+['Rack of metal plates at 45°', 'Temperature and humidity sensor', 'Surface wetness sensor'], { note: 'Logs the climate sensors every 10 minutes and stores readings if the network is down.', local: 'Plates collected for laboratory analysis' },
+['Relative humidity', '%', 78, 12, 50, 100, 0, []],
+[['Metal plates', '100 × 150 mm, about 1 mm thick, with material certificates'], ['Plates at each station', '48: four metals, three plates each, three collections and one spare set'], ['Temperature', 'Accuracy ±0.3 °C, in a sun shield'], ['Humidity', '0 to 100%, accuracy ±2%'], ['Logging', 'Every 10 minutes'], GWSPEC]),
+S('iaq', 'buildings', 'Indoor air quality', 'Turnkey measurement of CO₂, temperature, humidity, light and air pollutants', 'Room sensors show which rooms need more fresh air and when, and where cooling and lighting run for nobody.', 'Offices and meeting rooms, classrooms and lecture halls, libraries, shops and malls, gyms and sports halls, clinics and care homes, hotels, laboratories, server rooms, and controlled storage areas.',
+['Healthier rooms|See which rooms need more fresh air, and when.', 'Comfort|Find rooms that are too hot, too cold, too damp or too dark.', 'Energy savings|Reduce cooling, fresh air and lighting in rooms not in use.', 'Early alerts|Act on a problem before people complain.', 'Clear records|Monthly reports for tenants, management and audits.'],
+['NDIR CO₂ sensor', 'Temperature, humidity and light sensor', 'Optional PM2.5, TVOC and more'], { power: 'Mains supply', local: 'Optional room display' },
+['CO₂', 'ppm', 790, 280, 400, 1600, 0, [['Alert', 1000], ['Alarm', 1500]]],
+[['CO₂', 'NDIR sensor, 400 to 5,000 ppm, ±50 ppm or ±5% of reading'], ['Temperature', '0 to 50 °C, ±0.5 °C'], ['Relative humidity', '0 to 100% RH, ±3% RH'], ['Added sensors', 'PM2.5, PM10, TVOC, formaldehyde, CO, ozone and more'], ['Reporting', 'Every 5 minutes as standard'], GWSPEC]),
+S('energy', 'buildings', 'Energy', 'Turnkey power and energy measurement for buildings and equipment', 'Meters on each circuit show what runs when the building is closed, and warn before demand passes your limit.', 'Offices, schools, factories, shopping centres, hotels, hospitals, data rooms, cold stores, pumping stations and construction sites.',
+['Find waste|See what runs when the building is closed.', 'Lower peaks|Get an alert before demand passes your limit.', 'Early sign of faults|Unusual current, low voltage or poor power factor.', 'Fair sharing of cost|Separate figures for floors, tenants or machines.', 'Proof of savings|Compare before and after a change.'],
+['Three-phase or single-phase meters', 'Current sensors on each circuit'], { power: 'From the switchboard, with backup battery', local: 'Reports a power failure' },
+['Demand', 'kW', 312, 92, 150, 450, 0, [['Alert', 380], ['Limit', 420]]],
+[['Meter', 'Three-phase or single-phase, with current sensors'], ['Accuracy', 'Active energy Class 1, reactive energy Class 2'], ['Standards', 'IEC 62052-11, IEC 62053-21 and IEC 62053-23'], ['Connection', 'RS485 Modbus. Several meters share one cable.'], ['Reporting', 'Every 5 or 15 minutes as standard'], GWSPEC]),
+S('datacentre', 'buildings', 'Data centre and server room', 'Turnkey measurement of temperature, humidity, water leaks, power and water use', 'Sensors at the racks and a leak-sensing cable under the raised floor work beside the building system, with their own power and network.', 'Server rooms, small and medium data centres, network and telecom rooms, control rooms, battery and UPS rooms, chiller plant rooms, and archives or stores below water pipes.',
+['Early leak warning|A sensing cable finds water under the raised floor.', 'Shows the place|The alarm gives the distance along the cable.', 'Finds hot spots|Sensors at the racks, not only at the cooling unit.', 'A second pair of eyes|Works beside the building system, with its own power and network.', 'One record|Climate, leaks, energy and water in one report.'],
+['Rack temperature and humidity sensors', 'Leak-sensing cable and spot sensors', 'Power and water meters', 'Hydrogen sensor in the battery room'], { edge: 'BLU EDGE relay gateway', power: '100 to 240 V mains, with backup battery', local: 'Relay outputs for local alarm' },
+['Rack inlet temperature', '°C', 23.6, 2.6, 18, 32, 1, [['Alert', 27], ['Alarm', 30]]],
+[['Temperature', '0 to 60 °C, accuracy about ±0.5 °C'], ['Humidity', '0 to 100% RH, accuracy about ±3%'], ['Leak cable', 'Controller with RS485 Modbus; zones chosen for the room'], ['Power meter', 'Three-phase, Class 1 or better'], ['Readings', 'Every minute at the site; sent every 5 minutes; alarms at once'], ['Gateway', 'BLU EDGE relay gateway: NB-IoT and LTE-M, 100 to 240 V supply, three relay outputs']]),
+S('coldroom', 'buildings', 'Cold room and warehouse', 'Turnkey temperature and humidity measurement with battery-powered sensors', 'Wireless sensors need no wiring and keep recording through a power failure, so the team is told while there is still time to move the goods.', 'Food cold stores, freezer rooms, supermarkets, central kitchens, medicine and vaccine stores, laboratories, flower and seafood stores, general warehouses, archives and electronics stores.',
+['Less loss|The team is told early, while there is time to move the goods.', 'No wiring to the sensors|Each sensor has its own battery and short-range radio.', 'Quick to install|Little disturbance to a working store.', 'Works in a power failure|Sensors have batteries, and the gateway has a backup battery.', 'Records ready for audits|Readings, alarms, actions and calibration certificates in one place.'],
+['Wireless temperature sensors with probe', 'Wireless humidity sensors'], { edge: 'BLU EDGE relay gateway', link: '920 MHz short-range radio', power: '100 to 240 V mains, with 24-hour backup battery', local: 'Relay outputs for local alarm' },
+['Cold room temperature', '°C', 3.6, 1.7, 0, 10, 1, [['Alert', 5], ['Alarm', 8]]],
+[['Temperature', '−40 to +60 °C with a probe, accuracy about ±0.5 °C'], ['Humidity', '0 to 100% RH, accuracy about ±3%'], ['Sensor power', 'Replaceable lithium battery, planned for 2 years or more'], ['Sensor memory', 'Keeps the readings if the radio link is lost'], ['Readings', 'Every 5 minutes'], ['Gateway', 'BLU EDGE relay gateway: NB-IoT and LTE-M, mains supply, three relay outputs']]),
+S('effluent', 'industry', 'Trade effluent', 'Turnkey pH and flow measurement with automatic shut-off', 'The gateway checks pH at the site every few seconds and closes the outlet before water outside the limit leaves the site, even with no network.', 'Electroplating and metal finishing, chemical plants, electronics, food and drink, laundries, laboratories, pharmaceutical plants, and shared treatment plants in industrial buildings.',
+['Automatic shut-off|The outlet closes before water outside the limit leaves the site.', 'Works without the network|The shut-off decision is made at the site, not in the cloud.', 'Clear records|pH, flow and gate position are saved with the time.', 'Early warning|The team has time to correct the treatment process.', 'Less manual work|No paper charts to change and file.'],
+['pH sensor with temperature compensation', 'Electromagnetic or open-channel flow meter', 'Gate or valve position'], { edge: 'BLU EDGE relay gateway', note: 'Checks the limits at the site every few seconds and switches the shut-off by relay.', power: 'Mains supply', local: 'Shut-off gate or valve, closed by relay' },
+['pH', 'pH', 7.4, 1.2, 5, 10, 2, [['Alert', 8.5], ['Shut-off', 9]]],
+[['pH sensor', '0 to 14 pH, accuracy ±0.1 pH after calibration'], ['Flow', 'Electromagnetic meter for full pipes, or open-channel meter'], ['Shut-off', 'Motor or air driven gate or valve, sized for the pipe'], ['Relay outputs', '3 changeover relays, up to 230 VAC and 500 mA each'], ['Sensor inputs', 'RS485 Modbus, 4–20 mA, 0–15 V, SDI-12 and RS-232'], ['Local control', 'Limits are checked at the site every few seconds']]),
+S('lightning', 'schools', 'Lightning risk warning', 'Turnkey BluLight system with lights, siren and SMS', 'BluLight checks the lightning risk all day and night and warns everyone outdoors with a light, a siren and SMS together.', 'Schools, sports fields, swimming pools, parks, golf courses, adventure centres, construction sites, ports, airports, landfills and outdoor events.',
+['Clear warning for everyone outdoors|Light, siren and SMS together.', 'No need to watch the weather|The system checks all day and all night.', 'Set for your site|Own alert range, operating hours and contacts.', 'Simple to use|Set up and test from a PC or mobile app.', 'Works with existing equipment|Existing sirens and lights can be connected in many cases.'],
+['Lightning information service feed', 'Site settings: range, hours, contacts'], { edge: 'BluLight controller', note: 'Receives the lightning risk for the site and switches the warning devices.', link: 'Data arrives from the cloud', power: 'Mains with backup battery, or solar with battery', local: 'LED strobe lights and sirens, with outstations', up: '4G / LTE-M cellular, encrypted' },
+['Nearest lightning', 'km', 15, 9.5, 0, 30, 1, [['Alert range', 8]], -1],
+[['Lightning data', 'Official lightning information service in Singapore'], ['Alert range', 'Set for each site'], ['Strobe light', 'High-brightness LED, amber or red, 50 to 120 flashes per minute'], ['Siren', 'About 86 to 126 dB, chosen for the size of the site'], ['Outstations', 'More lights and sirens, connected by cable or wireless'], ['Time without sun', 'Up to 7 days for solar stations, by design']]),
+S('anpr', 'schools', 'Number plate access', 'Turnkey vehicle access control for secure sites', 'Cameras read each plate at the gate and open the barrier for registered vehicles, with no card or tag and a full record of every entry.', 'Condominiums, schools and campuses, offices, factories, warehouses, construction sites, clubs, depots and government premises.',
+['Quicker entry|Registered drivers do not need a card or tag.', 'Better security|Unknown and blocked vehicles are seen at once.', 'Less work for guards|Visitors can be registered before they arrive.', 'Full record|Plate, time in, time out and picture.', 'Keeps reading if the internet is down|Plates are read at the site.'],
+['Entry camera with infrared light', 'Exit camera', 'Vehicle loops and barrier position'], { edge: 'Edge controller', note: 'Reads plates at the site, checks the list and opens the barrier.', link: 'Network cable and digital inputs', power: '230 V mains, about 50 W', local: 'Entry and exit barriers, opened by relay', up: '4G router or local internet, encrypted' },
+['Vehicles in the last 5 minutes', 'vehicles', 9, 6, 0, 20, 0, []],
+[['Camera', '2 to 4 megapixels, low light, infrared light for up to 40 m, IP67'], ['Plates', 'Singapore and Malaysia plates; Singapore check letter verified'], ['Plate reading', 'On the edge controller at the site'], ['Barrier control', '2 relay outputs, for one entry and one exit barrier'], ['Network loss', 'Plates are still read; records are sent when the network returns']]),
+S('dismissal', 'schools', 'Student dismissal display', 'Turnkey number plate display for safer school pick-up', 'A camera reads each arriving car and a screen calls the student, so students wait inside and are ready when the car reaches the pick-up point.', 'Primary and secondary schools, international schools, kindergartens and student care centres with a car pick-up point.',
+['Quicker pick-up|Students are ready when the car arrives.', 'Shorter queues|Each car spends less time at the pick-up point.', 'Safer|Students wait inside and do not walk between cars.', 'Orderly|Staff can see which cars are here and who is still waiting.', 'Easy for parents|No app, card or sticker is needed in the car.'],
+['Camera at the school entrance', 'Registered plate and student list'], { edge: 'Edge controller', note: 'Reads plates at the site and matches each car to its student.', link: 'Network cable', power: '230 V mains', local: '43 to 65 inch display and speakers in the waiting area', up: '4G router or school internet, encrypted' },
+['Cars waiting', 'cars', 6, 5, 0, 15, 0, []],
+[['Camera', '2 to 4 megapixels, low light, infrared light, IP67'], ['Plate reading', 'On the edge controller at the site'], ['Display', '43 to 65 inch screen. More than one screen is possible.'], ['Sound', 'Amplifier and speakers, with adjustable volume'], ['Operating hours', 'Set for each school day, with separate times for early dismissal']])
+];
+return this._d;
+}
+graph(s, seed) {
+const m = s.m, t = this.state.t || 0, n = 40, vals = [];
+for (let i = 0; i < n; i++) { const k = t + i; let v = m.base + m.amp * (0.6 * Math.sin(k * 0.33 + seed) + 0.4 * Math.sin(k * 0.9 + seed * 1.7)); v = Math.max(m.min, Math.min(m.max, v)); vals.push(v); }
+const y = (v) => Math.round((190 - (v - m.min) / (m.max - m.min) * 180) * 10) / 10;
+const pts = vals.map((v, i) => Math.round(i * 600 / (n - 1)) + ',' + y(v)).join(' ');
+const last = vals.at(-1), l1 = m.limits.at(0), l2 = m.limits.at(1);
+const over = (lim) => lim && (m.dir === 1 ? last >= lim.at(1) : last <= lim.at(1));
+const st = over(l2) ? { state: l2.at(0), sbg: '#4C0519', sfg: '#FDA4AF' } : over(l1) ? { state: l1.at(0), sbg: '#422006', sfg: '#FCD34D' } : { state: 'Normal', sbg: '#052E1B', sfg: '#6EE7B7' };
+return { id: s.id, name: s.name, label: m.label, unit: m.unit, value: last.toFixed(m.dec), min: String(m.min), max: String(m.max), pts, area: pts + ' 600,200 0,200', lastY: y(last),
+l1y: l1 ? y(l1.at(1)) : -20, l2y: l2 ? y(l2.at(1)) : -20,
+limits: m.limits.map((l, i) => ({ color: i === 0 ? '#FBBF24' : '#FB7185', text: l.at(0) + ' ' + l.at(1) + ' ' + m.unit })), ...st };
+}
+renderVals() {
+const all = this.solData(), areas = this.areasData();
+const jump = (id) => { setTimeout(() => { try { const el = id ? document.getElementById(id) : null; if (el) el.scrollIntoView(); else window.scrollTo(0, 0); } catch (e) {} }, 80); };
+const home = (id) => () => { this.setState({ view: 'home' }); jump(id); };
+const open = (id) => () => { this.setState({ view: id }); jump(null); };
+const picked = this.state.area || 'water';
+const curArea = areas.find((a) => a.at(0) === picked);
+const also = ({ industry: ['energy', 'gas', 'tilt', 'coldroom', 'corrosivity'], construction: ['outdoor-air', 'lightning'], schools: ['wbgt', 'iaq'], environment: ['weather', 'dust'] })[picked] || [];
+const view = this.state.view || 'home';
+const idx = Math.max(0, all.findIndex((s) => s.id === view));
+const cur = all.at(idx), prevS = all.at(idx - 1), nextS = all.at((idx + 1) % all.length);
+const code = (s) => 'SOL-' + String(all.indexOf(s) + 1).padStart(2, '0');
+const g = this.graph(cur, idx + 1);
+return {
+showHome: view === 'home', showSol: view !== 'home',
+nav: [['Solutions', 'solutions'], ['Live view', 'live'], ['Services', 'services'], ['Products', 'products'], ['Contact', 'contact']].map((n) => ({ label: n.at(0), go: home(n.at(1)) })),
+goTop: home('top'), goContact: home('contact'), goSolutions: home('solutions'),
+areas: areas.map((a) => ({ name: a.at(1), pressed: a.at(0) === picked ? 'true' : 'false', bg: a.at(0) === picked ? '#22D3EE' : '#0A1528', fg: a.at(0) === picked ? '#04121F' : '#E6EEF9', bd: a.at(0) === picked ? '#22D3EE' : '#3A557F', pick: () => this.setState({ area: a.at(0) }) })),
+areaName: curArea.at(1), areaBuyer: curArea.at(2),
+cards: all.filter((s) => s.area === picked || also.includes(s.id)).map((s) => ({ name: s.name, promise: s.promise, code: code(s), open: open(s.id) })),
+hero: this.graph(all.at(0), 1),
+liveCards: ['noise', 'wbgt', 'coldroom'].map((id, i) => { const s = all.find((x) => x.id === id); return { ...this.graph(s, i + 3), name: 'Open ' + s.name, open: open(id) }; }),
+sol: { name: cur.name, promise: cur.promise, intro: cur.intro, uses: cur.uses, code: code(cur), areaName: areas.find((a) => a.at(0) === cur.area).at(1), edge: cur.edge, edgeNote: cur.edgeNote, power: cur.power, local: cur.local, link: cur.link, uplink: cur.uplink,
+sensors: cur.sensors.map((t) => ({ t })), benefits: cur.benefits.map((b) => ({ h: b.split('|').at(0), t: b.split('|').at(1) })), specs: cur.specs.map((r) => ({ k: r.at(0), v: r.at(1) })) },
+g,
+prev: open(prevS.id), prevName: prevS.name, next: open(nextS.id), nextName: nextS.name,
+showForm: !this.state.sent, sent: !!this.state.sent,
+submit: (e) => { e.preventDefault(); this.setState({ sent: true }); },
+reset: () => this.setState({ sent: false })
+};
+}
+}
+</script>
+</body>
+</html>

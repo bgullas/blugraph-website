@@ -1,0 +1,80 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Icon from '../../../components/Icon.astro';
+import Figure from '../../../components/Figure.astro';
+import DataPath from '../../../components/DataPath.astro';
+import SpecTable from '../../../components/SpecTable.astro';
+import { solutions } from '../../../data/solutions.js';
+import { area } from '../../../data/areas.js';
+import figures from '../../../data/figures.json';
+
+export function getStaticPaths() {
+  return solutions.map((s, i) => ({
+    params: { area: s.area, sol: s.id },
+    props: { s, prev: solutions.at(i - 1), next: solutions[(i + 1) % solutions.length] },
+  }));
+}
+const { s, prev, next } = Astro.props;
+const a = area(s.area);
+const f = figures[s.id];
+const quote = `/contact/?for=${encodeURIComponent(s.name)}#quote`;
+---
+<Base title={s.name} description={`${s.promise}. ${s.intro}`} image={f.overview.src}>
+<section class={`page-hero a-${s.area}`}>
+<div class="wrap stack">
+<ol class="crumbs"><li><a href="/">Home</a></li><li><a href="/solutions/">Solutions</a></li><li><a href={a.url}>{a.name}</a></li><li>{s.name}</li></ol>
+<div class="card-head"><span class="icon-tile"><Icon name={s.area} /></span><div class="mono">{s.code} · {a.name}</div></div>
+<h1>{s.name}</h1>
+<p class="promise">{s.promise}</p>
+<p class="lead">{s.intro}</p>
+<div><a class="btn btn-primary" href={quote}>Request a quote for this solution</a></div>
+</div>
+</section>
+
+<section class="section">
+<div class="wrap stack-lg">
+<div class="stack" style="gap: 8px"><h2>How the solution works</h2><p class="muted">Example system. BluGraph confirms the final design for each site.</p></div>
+<Figure fig={f.overview} eager alt={`System picture of the ${s.name} solution: sensors at the site, the gateway, the BluGraph cloud, and a PC and mobile app`} caption="System overview. Not to scale." />
+<DataPath s={s} />
+</div>
+</section>
+
+<section class="section section-white">
+<div class="wrap stack-lg">
+<div class="stack" style="gap: 8px"><h2>What you see</h2><p class="muted">Example charts and views for this solution.</p></div>
+<div class="fig-grid">{f.figures.map((fig) => <Figure fig={fig} />)}</div>
+</div>
+</section>
+
+<section class="section">
+<div class="wrap split">
+<div class="main stack">
+<h2>Key specifications</h2>
+<p class="muted">Standard design. Ask us for the full solution brief.</p>
+<SpecTable head={['Item', 'Standard design']} rows={s.specs} />
+</div>
+<div class={`side stack a-${s.area}`} style="gap: 14px">
+<h2 style="font-size: 24px">What you get</h2>
+{s.benefits.map((b) => <div class="benefit"><b>{b.h}</b><span>{b.t}</span></div>)}
+</div>
+</div>
+</section>
+
+<section class="section section-white">
+<div class="wrap split">
+<div class="main stack"><h2 style="font-size: 24px">Where it is used</h2><p class="lead">{s.uses}</p></div>
+<div class="side stack"><h2 style="font-size: 24px">Delivered turnkey</h2>
+<ol><li>Site study and design</li><li>Build and bench test</li><li>Install and commission</li><li>Train and hand over</li><li>Maintain and support for the contract term</li></ol>
+<p class="small"><a href="/services/">How BluGraph delivers</a> · <a href="/platform/">BluLog platform</a> · <a href="/products/">Products</a></p>
+</div>
+</div>
+</section>
+
+<section class="section" style="padding: 40px 0">
+<div class="wrap pager">
+<a class="step" href={prev.url}><small>Previous solution</small>{prev.name}</a>
+<a class="btn btn-primary" href={quote}>Request a quote</a>
+<a class="step next" href={next.url}><small>Next solution</small>{next.name}</a>
+</div>
+</section>
+</Base>

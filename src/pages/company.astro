@@ -1,0 +1,54 @@
+---
+import Base from '../layouts/Base.astro';
+import Cert from '../components/Cert.astro';
+import Cta from '../components/Cta.astro';
+import ContactList from '../components/ContactList.astro';
+import { site } from '../data/site.js';
+import { areas } from '../data/areas.js';
+---
+<Base title="About BluGraph" description={`${site.company} designs, builds, deploys and operates connected sensing systems from Singapore, with its own edge hardware, cloud platform and field team.`}>
+<section class="page-hero">
+<div class="wrap stack">
+<ol class="crumbs"><li><a href="/">Home</a></li><li>Company</li></ol>
+<h1>About BluGraph</h1>
+<p class="lead">{site.company} is a Singapore technology company. We design, build, deploy and operate connected sensing systems, and we stay accountable for them for the full life of each project.</p>
+</div>
+</section>
+<section class="section">
+<div class="wrap split">
+<div class="main stack">
+<h2>What we do</h2>
+<p class="lead">We turn physical conditions into decisions. Water levels, noise, dust, heat, gas, energy and movement are measured at the site, sent securely to our cloud, checked against limits and put in front of the people who must act.</p>
+<p class="lead">We do this with our own BLU EDGE hardware, our own BluLog platform and our own field team. That is why one contract with BluGraph can cover the design, the equipment, the installation and the years of operation that follow.</p>
+<h3>Application areas</h3>
+<ul class="tags">{areas.map((a) => <li><a href={a.url}>{a.name}</a></li>)}</ul>
+</div>
+<div class="side stack"><h2 style="font-size: 24px">Offices</h2><ContactList /></div>
+</div>
+</section>
+<section class="section section-white">
+<div class="wrap stack-lg">
+<h2>How we work</h2>
+<div class="row">
+<div class="card"><h3>Engineering first</h3><p>Each design starts from the site and the decision the data must support, and each unit is bench tested before it leaves us.</p></div>
+<div class="card"><h3>Accountable for the data</h3><p>We measure our work by the data that reaches you, month after month, not by the equipment delivered.</p></div>
+<div class="card"><h3>Secure by design</h3><p>Every device has its own certificate and every connection is encrypted, on every project.</p></div>
+<div class="card"><h3>Plain reporting</h3><p>Faults, data gaps and maintenance are reported as they are, with what was done about them.</p></div>
+</div>
+</div>
+</section>
+<section class="section">
+<div class="wrap stack-lg">
+<div class="stack measure"><h2>Workplace safety</h2><p class="lead">BluGraph is certified to bizSAFE Level 3. Our field work follows a risk assessment, a method statement and a safe work procedure for each site.</p></div>
+<Cert />
+</div>
+</section>
+<section class="section section-white">
+<div class="wrap row">
+<a class="card" href="/services/"><h3>Services</h3><p>The four stages of every project.</p><span class="more">Read more →</span></a>
+<a class="card" href="/products/"><h3>Products</h3><p>BLU EDGE hardware and Blu sensors.</p><span class="more">Read more →</span></a>
+<a class="card" href="/platform/"><h3>BluLog platform</h3><p>The cloud behind every solution.</p><span class="more">Read more →</span></a>
+</div>
+</section>
+<Cta />
+</Base>

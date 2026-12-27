@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+import QuoteForm from '../components/QuoteForm.astro';
+import ContactList from '../components/ContactList.astro';
+---
+<Base title="Contact" description="Contact BluGraph by phone, email or the quote form. Offices in Singapore and Bengaluru.">
+<section class="page-hero">
+<div class="wrap stack">
+<ol class="crumbs"><li><a href="/">Home</a></li><li>Contact</li></ol>
+<h1>Talk to BluGraph</h1>
+<p class="lead">Tell us what you need to measure and where. We reply within one working day.</p>
+</div>
+</section>
+<section class="section">
+<div class="wrap split">
+<div class="side stack" style="gap: 20px"><h2>Reach us</h2><ContactList />
+<div class="stack" style="gap: 6px"><h3>What helps us answer quickly</h3><ul class="small"><li>The site or sites, and how many points</li><li>What must be measured, and the limits that matter</li><li>Power and network available at the site</li><li>How long the system must run</li></ul></div>
+</div>
+<div class="main"><QuoteForm /></div>
+</div>
+</section>
+</Base>

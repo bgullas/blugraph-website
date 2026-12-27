@@ -1,0 +1,147 @@
+---
+import Base from '../layouts/Base.astro';
+import StageCards from '../components/StageCards.astro';
+import Icon from '../components/Icon.astro';
+import Figure from '../components/Figure.astro';
+import QuoteForm from '../components/QuoteForm.astro';
+import ContactList from '../components/ContactList.astro';
+import { site, stages } from '../data/site.js';
+import { areas } from '../data/areas.js';
+import { solutions, solution } from '../data/solutions.js';
+import figures from '../data/figures.json';
+
+const show = [
+  ['flood', 0],
+  ['wbgt', 0],
+  ['coldroom', 0],
+];
+---
+<Base>
+<section class="hero">
+<div class="wrap hero-grid">
+<div class="stack" style="gap: 22px">
+<div class="mono">Sense · Connect · Decide · Act</div>
+<h1>{site.headline}</h1>
+<p class="lead">BluGraph designs, builds, deploys and operates connected sensing systems. Our own edge hardware, our own cloud and our own field team, for the full life of your project.</p>
+<div class="row" style="gap: 12px">
+<a class="btn btn-primary" href="/contact/#quote">Request a quote</a>
+<a class="btn btn-ghost" href="/solutions/">Explore solutions</a>
+</div>
+</div>
+<Figure fig={figures.flood.overview} eager alt="System picture: a radar level sensor and a level transmitter at a drain, a solar-powered BLU EDGE gateway, the BluGraph cloud, and charts on a PC and mobile app" caption="From the sensor to your screen: one system, one provider. Shown here for a drain or canal." />
+</div>
+</section>
+
+<section class="section-white" aria-label="At a glance">
+<div class="wrap glance">
+<div><b>{solutions.length}</b><span>turnkey solutions</span></div>
+<div><b>{areas.length}</b><span>application areas</span></div>
+<div><b>24x7</b><span>operations and support</span></div>
+<div><b>1</b><span>accountable provider, end to end</span></div>
+</div>
+</section>
+
+<section class="section band-art">
+<div class="wrap stack-lg">
+<div class="stack measure">
+<h2>Solutions by application area</h2>
+<p class="lead">Choose your area, then open a solution to see its system picture, example charts and specifications.</p>
+</div>
+<div class="row">
+{areas.map((a) => (
+<a class={`card a-${a.id}`} href={a.url}>
+<div class="card-head"><span class="icon-tile"><Icon name={a.id} /></span><h3>{a.name}</h3></div>
+<p>{a.promise}</p>
+<p class="small muted">{a.all.map((s) => s.name).join(' · ')}</p>
+<span class="more">{a.all.length} solutions →</span>
+</a>
+))}
+</div>
+</div>
+</section>
+
+<section class="section section-white">
+<div class="wrap stack-lg">
+<div class="stack measure">
+<h2>See every site as it happens</h2>
+<p class="lead">BluLog draws each reading against its limits and alerts your team the moment one is crossed, so they can act while there is still time.</p>
+</div>
+<div class="fig-grid three">
+{show.map(([id, i]) => (
+<div class="stack" style="gap: 10px">
+<Figure fig={figures[id].figures[i]} />
+<a class="small" href={solution(id).url} style="font-weight: 600">{solution(id).name} →</a>
+</div>
+))}
+</div>
+</div>
+</section>
+
+<section class="section">
+<div class="wrap stack-lg">
+<div class="stack measure">
+<h2>One provider, from first drawing to the last day of the contract</h2>
+<p class="lead">You do not have to join a sensor vendor, a telemetry vendor, a software vendor and an installer. BluGraph is accountable for all four stages.</p>
+</div>
+<StageCards />
+</div>
+</section>
+
+<section class="section section-white">
+<div class="wrap stack-lg">
+<div class="stack measure">
+<h2>Our own edge hardware and our own cloud</h2>
+<p class="lead">Every solution runs on the same stack, so a fault has one owner and an upgrade reaches every site.</p>
+</div>
+<div class="row">
+<a class="card" href="/products/blu-edge-gateway/">
+<div class="card-head"><span class="icon-tile"><Icon name="Edge" /></span><span class="mono">Edge</span></div>
+<h3>BLU EDGE gateways and loggers</h3>
+<p>Industrial IoT gateways, battery and solar loggers, and stackable input and relay boards on one DIN-rail format.</p>
+<ul>
+<li>NB-IoT and LTE-M with dual-SIM changeover, LoRa, Wi-Fi and GNSS</li>
+<li>RS485 Modbus, SDI-12, 4–20 mA, RS-232 and 230 VAC relays</li>
+<li>Readings stored during an outage and sent when the network returns</li>
+<li>TLS 1.2 and one X.509 certificate per device</li>
+</ul>
+<span class="more">BLU EDGE →</span>
+</a>
+<a class="card" href="/platform/">
+<div class="card-head"><span class="icon-tile"><Icon name="Cloud" /></span><span class="mono">Cloud</span></div>
+<h3>BluLog cloud platform</h3>
+<p>Dashboards, alarms, reports and device management, hosted in Singapore.</p>
+<ul>
+<li>Three alarm levels with SMS and email, and escalation if nobody acknowledges</li>
+<li>Scheduled reports and CSV or Excel export</li>
+<li>REST API and alarm push to your SCADA or facility system</li>
+<li>Four user roles, multi-factor sign-in and an audit log</li>
+</ul>
+<span class="more">BluLog →</span>
+</a>
+<a class="card" href="/products/">
+<div class="card-head"><span class="icon-tile"><Icon name="Field" /></span><span class="mono">Field</span></div>
+<h3>Blu sensors and BluLight</h3>
+<p>Field instruments matched to the gateway, and a complete lightning warning system.</p>
+<ul>
+<li>BluR radar level sensors</li>
+<li>BluH submersible level transmitter</li>
+<li>BluF radar flow meter</li>
+<li>BluLight lightning warning with lights, siren and SMS</li>
+</ul>
+<span class="more">All products →</span>
+</a>
+</div>
+</div>
+</section>
+
+<section class="section">
+<div class="wrap split">
+<div class="side stack" style="gap: 20px">
+<h2>Talk to BluGraph</h2>
+<p class="lead">Tell us what you need to measure and where. We reply within one working day.</p>
+<ContactList />
+</div>
+<div class="main"><QuoteForm /></div>
+</div>
+</section>
+</Base>

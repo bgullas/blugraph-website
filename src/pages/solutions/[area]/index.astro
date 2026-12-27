@@ -1,0 +1,51 @@
+---
+import Base from '../../../layouts/Base.astro';
+import SolutionCard from '../../../components/SolutionCard.astro';
+import StageCards from '../../../components/StageCards.astro';
+import Icon from '../../../components/Icon.astro';
+import Figure from '../../../components/Figure.astro';
+import Cta from '../../../components/Cta.astro';
+import { areas } from '../../../data/areas.js';
+import { stages } from '../../../data/site.js';
+import figures from '../../../data/figures.json';
+
+export function getStaticPaths() {
+  return areas.map((a) => ({ params: { area: a.id }, props: { a } }));
+}
+const { a } = Astro.props;
+const lead = a.own[0];
+---
+<Base title={a.name} description={`${a.promise} ${a.all.length} turnkey solutions for ${a.buyer}.`} image={figures[lead.id].overview.src}>
+<section class={`page-hero a-${a.id}`}>
+<div class="wrap hero-grid">
+<div class="stack">
+<ol class="crumbs"><li><a href="/">Home</a></li><li><a href="/solutions/">Solutions</a></li><li>{a.name}</li></ol>
+<div class="card-head"><span class="icon-tile"><Icon name={a.id} /></span><h1>{a.name}</h1></div>
+<p class="promise">{a.promise}</p>
+<p class="lead">{a.intro}</p>
+<p class="small" style="color: var(--on-navy)">For {a.buyer}.</p>
+<div><a class="btn btn-primary" href={`/contact/?for=${encodeURIComponent(a.name)}#quote`}>Request a quote</a></div>
+</div>
+<Figure fig={figures[lead.id].overview} eager alt={`System picture of the ${lead.name} solution`} caption={`Example system: ${lead.name}`} />
+</div>
+</section>
+<section class="section">
+<div class="wrap stack-lg">
+<h2>Solutions in this area</h2>
+<div class="row">{a.own.map((s) => <SolutionCard s={s} />)}</div>
+{a.shared.length > 0 && (
+<>
+<h3>Also used in this area</h3>
+<div class="row">{a.shared.map((s) => <SolutionCard s={s} />)}</div>
+</>
+)}
+</div>
+</section>
+<section class="section section-white">
+<div class="wrap stack-lg">
+<div class="stack measure"><h2>Delivered and run by one provider</h2><p class="lead">Every solution in this area is delivered turnkey, in four stages.</p></div>
+<StageCards />
+</div>
+</section>
+<Cta />
+</Base>

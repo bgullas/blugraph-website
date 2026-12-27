@@ -1,0 +1,7 @@
+---
+const { fig, caption, alt, eager = false } = Astro.props;
+---
+<figure class="figure">
+<img src={fig.src} width={fig.w} height={fig.h} alt={alt ?? fig.alt} loading={eager ? 'eager' : 'lazy'} decoding="async">
+{(caption ?? fig.caption) && <figcaption>{caption ?? fig.caption}</figcaption>}
+</figure>

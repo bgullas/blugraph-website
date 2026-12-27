@@ -1,0 +1,15 @@
+---
+import Icon from './Icon.astro';
+import { stages } from '../data/site.js';
+---
+<div class="row">
+{stages.map((st, i) => (
+<a class={`card stage-card s${i + 1}`} href={`/services/#${st.id}`}>
+<span class="num" aria-hidden="true">{i + 1}</span>
+<span class="icon-tile"><Icon name={st.id} /></span>
+<span class="mono">Stage {i + 1}</span>
+<h3>{st.title}</h3>
+<p>{st.short}</p>
+</a>
+))}
+</div>

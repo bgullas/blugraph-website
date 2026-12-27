@@ -1,0 +1,45 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Cert from '../components/Cert.astro';
+import Cta from '../components/Cta.astro';
+import { stages } from '../data/site.js';
+---
+<Base title="Services" description="BluGraph delivers each system end to end: design and architecture, supply and build, installation and commissioning, and operation and maintenance for the life of the project.">
+<section class="page-hero">
+<div class="wrap stack">
+<ol class="crumbs"><li><a href="/">Home</a></li><li>Services</li></ol>
+<h1>One provider, from first drawing to the last day of the contract</h1>
+<p class="lead">You do not have to join a sensor vendor, a telemetry vendor, a software vendor and an installer. BluGraph designs the system, makes the edge hardware, runs the cloud, installs on site and maintains it for as long as the project lasts.</p>
+<ul class="tags">{stages.map((s, i) => <li><a href={`#${s.id}`}>{i + 1}. {s.title}</a></li>)}</ul>
+</div>
+</section>
+{stages.map((s, i) => (
+<section class={i % 2 ? 'section section-white' : 'section'} id={s.id} style="scroll-margin-top: 70px">
+<div class="wrap split">
+<div class={`side stack s${i + 1}`}>
+<div class="card-head"><span class="icon-tile"><Icon name={s.id} /></span><div class="mono">Stage {i + 1}</div></div>
+<h2>{s.title}</h2>
+<p class="lead">{s.intro}</p>
+</div>
+<div class="main stack">
+<h3>What we do</h3>
+<ul>{s.items.map((x) => <li>{x}</li>)}</ul>
+<p class="note"><b>What you receive: </b>{s.output}</p>
+</div>
+</div>
+</section>
+))}
+<section class="section">
+<div class="wrap stack-lg">
+<div class="stack measure"><h2>Why one provider matters</h2></div>
+<div class="row">
+<div class="card"><h3>One owner for every fault</h3><p>Sensor, gateway, network, cloud or installation: the same team finds the cause and corrects it.</p></div>
+<div class="card"><h3>Designed as one system</h3><p>The gateway, the cloud and the field method are designed together, so nothing is lost between suppliers.</p></div>
+<div class="card"><h3>Improvements reach every site</h3><p>Firmware and platform updates are sent over the air to every device, without a site visit.</p></div>
+</div>
+</div>
+</section>
+<section class="section section-white" style="padding: 40px 0"><div class="wrap"><Cert /></div></section>
+<Cta />
+</Base>

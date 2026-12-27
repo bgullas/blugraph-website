@@ -1,0 +1,44 @@
+---
+import Base from '../../layouts/Base.astro';
+import SpecTable from '../../components/SpecTable.astro';
+import SolutionCard from '../../components/SolutionCard.astro';
+import Cta from '../../components/Cta.astro';
+import { products } from '../../data/products.js';
+import { solution } from '../../data/solutions.js';
+
+export function getStaticPaths() {
+  return products.map((p) => ({ params: { id: p.id }, props: { p } }));
+}
+const { p } = Astro.props;
+---
+<Base title={p.name} description={`${p.tagline}. ${p.intro}`}>
+<section class="page-hero">
+<div class="wrap stack">
+<ol class="crumbs"><li><a href="/">Home</a></li><li><a href="/products/">Products</a></li><li>{p.name}</li></ol>
+<div class="mono">{p.group}</div>
+<h1>{p.name}</h1>
+<p class="promise">{p.tagline}</p>
+<p class="lead">{p.intro}</p>
+<div><a class="btn btn-primary" href={`/contact/?for=${encodeURIComponent(p.name)}#quote`}>Ask about this product</a></div>
+</div>
+</section>
+<section class="section">
+<div class="wrap split">
+<div class="main stack-lg">
+{p.tables.map((t) => <div class="stack"><h2 style="font-size: 24px">{t.title}</h2><SpecTable head={t.head} rows={t.rows} /></div>)}
+{p.preliminary && <p class="note">{p.preliminary} BluGraph confirms the values with each order.</p>}
+</div>
+<div class="side stack-lg">
+<div class="stack"><h2 style="font-size: 24px">Key features</h2><ul>{p.features.map((f) => <li>{f}</li>)}</ul></div>
+{p.notes.length > 0 && <div class="stack"><h2 style="font-size: 24px">Notes</h2><ul class="small">{p.notes.map((n) => <li>{n}</li>)}</ul></div>}
+</div>
+</div>
+</section>
+<section class="section section-white">
+<div class="wrap stack-lg">
+<h2>Used in these solutions</h2>
+<div class="row">{p.solutions.map((id) => <SolutionCard s={solution(id)} />)}</div>
+</div>
+</section>
+<Cta />
+</Base>

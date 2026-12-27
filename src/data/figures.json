@@ -1,0 +1,490 @@
+{
+ "wq": {
+  "overview": {
+   "src": "/img/solutions/wq/overview.webp",
+   "w": 1600,
+   "h": 960
+  },
+  "figures": [
+   {
+    "src": "/img/solutions/wq/figure-1.webp",
+    "w": 1600,
+    "h": 820,
+    "caption": "A floating station on the water",
+    "alt": "Photograph of a floating platform with an equipment box and marker buoys"
+   },
+   {
+    "src": "/img/solutions/wq/figure-2.webp",
+    "w": 1600,
+    "h": 659,
+    "caption": "Water temperature and pH at five depths over one day",
+    "alt": "Two line charts of water temperature and pH at five depths"
+   }
+  ]
+ },
+ "flood": {
+  "overview": {
+   "src": "/img/solutions/flood/overview.webp",
+   "w": 1600,
+   "h": 1056
+  },
+  "figures": [
+   {
+    "src": "/img/solutions/flood/figure-1.webp",
+    "w": 1600,
+    "h": 658,
+    "caption": "A storm: the level passes Alert, Alarm and Critical, then falls",
+    "alt": "Line chart of water level rising through three alarm levels and falling again"
+   },
+   {
+    "src": "/img/solutions/flood/figure-2.webp",
+    "w": 1600,
+    "h": 544,
+    "caption": "A tidal drain over 30 hours",
+    "alt": "Line chart of water level as a percentage of drain depth, following the tide"
+   },
+   {
+    "src": "/img/solutions/flood/figure-3.webp",
+    "w": 1600,
+    "h": 1024,
+    "caption": "Deep tunnel shaft: radar and level transmitter together",
+    "alt": "Diagram of a radar under a manhole cover and a level transmitter near the tunnel floor"
+   }
+  ]
+ },
+ "noise": {
+  "overview": {
+   "src": "/img/solutions/noise/overview.webp",
+   "w": 1600,
+   "h": 1056
+  },
+  "figures": [
+   {
+    "src": "/img/solutions/noise/figure-1.webp",
+    "w": 1600,
+    "h": 572,
+    "caption": "Noise dose through a working day, with the work changed at the alarm",
+    "alt": "Line chart of noise dose rising to the alarm level and flattening after quieter work starts"
+   },
+   {
+    "src": "/img/solutions/noise/figure-2.webp",
+    "w": 1600,
+    "h": 668,
+    "caption": "The hourly table: 5-minute, 1-hour and 12-hour levels in one page",
+    "alt": "Table of 5-minute noise levels for each hour with 1-hour and 12-hour levels"
+   },
+   {
+    "src": "/img/solutions/noise/figure-3.webp",
+    "w": 1600,
+    "h": 524,
+    "caption": "Noise level over 24 hours",
+    "alt": "Line chart of 5-minute and 1-hour noise levels over a day"
+   }
+  ]
+ },
+ "iaq": {
+  "overview": {
+   "src": "/img/solutions/iaq/overview.webp",
+   "w": 1600,
+   "h": 1056
+  },
+  "figures": [
+   {
+    "src": "/img/solutions/iaq/figure-1.webp",
+    "w": 1600,
+    "h": 572,
+    "caption": "CO₂ in a meeting room, with fresh air increased at the alarm",
+    "alt": "Line chart of CO2 rising during a meeting and levelling off after fresh air is increased"
+   },
+   {
+    "src": "/img/solutions/iaq/figure-2.webp",
+    "w": 1600,
+    "h": 727,
+    "caption": "Floor view: every room with its CO₂ level and state",
+    "alt": "Floor plan with six rooms coloured by CO2 level"
+   },
+   {
+    "src": "/img/solutions/iaq/figure-3.webp",
+    "w": 1600,
+    "h": 680,
+    "caption": "One day in one room: CO₂, temperature, humidity and light",
+    "alt": "Four small line charts for one room over a day"
+   }
+  ]
+ },
+ "outdoor-air": {
+  "overview": {
+   "src": "/img/solutions/outdoor-air/overview.webp",
+   "w": 1600,
+   "h": 1056
+  },
+  "figures": [
+   {
+    "src": "/img/solutions/outdoor-air/figure-1.webp",
+    "w": 1600,
+    "h": 588,
+    "caption": "A haze episode: PM2.5 passes Alert, Alarm and Critical",
+    "alt": "Line chart of PM2.5 one-hour average rising through three levels"
+   },
+   {
+    "src": "/img/solutions/outdoor-air/figure-2.webp",
+    "w": 1440,
+    "h": 632,
+    "caption": "Outdoors at the fresh air intake, and indoors after the filters",
+    "alt": "Line chart comparing outdoor and indoor PM2.5"
+   }
+  ]
+ },
+ "weather": {
+  "overview": {
+   "src": "/img/solutions/weather/overview.webp",
+   "w": 1600,
+   "h": 1056
+  },
+  "figures": [
+   {
+    "src": "/img/solutions/weather/figure-1.webp",
+    "w": 1600,
+    "h": 740,
+    "caption": "A storm: rain in each 5 minutes and total rain, with an alert",
+    "alt": "Bar chart of rain every 5 minutes and line chart of total rain with an alert level"
+   },
+   {
+    "src": "/img/solutions/weather/figure-2.webp",
+    "w": 1600,
+    "h": 680,
+    "caption": "One day: temperature, humidity, wind speed and solar radiation",
+    "alt": "Four small line charts of weather readings over a day"
+   }
+  ]
+ },
+ "flow": {
+  "overview": {
+   "src": "/img/solutions/flow/overview.webp",
+   "w": 1600,
+   "h": 1056
+  },
+  "figures": [
+   {
+    "src": "/img/solutions/flow/figure-1.webp",
+    "w": 1600,
+    "h": 544,
+    "caption": "Three ways to measure: radar, ADCP and ultrasonic Doppler",
+    "alt": "Three diagrams of flow measuring methods"
+   },
+   {
+    "src": "/img/solutions/flow/figure-2.webp",
+    "w": 1600,
+    "h": 400,
+    "caption": "A storm at a tank and its outlet pipe: level and flow",
+    "alt": "Line charts of water level and flow during a storm"
+   },
+   {
+    "src": "/img/solutions/flow/figure-3.webp",
+    "w": 1600,
+    "h": 367,
+    "caption": "A tidal channel: flow to the sea and flow pushed back by the tide",
+    "alt": "Line charts of water level and flow in both directions"
+   }
+  ]
+ },
+ "tss": {
+  "overview": {
+   "src": "/img/solutions/tss/overview.webp",
+   "w": 1600,
+   "h": 1056
+  },
+  "figures": [
+   {
+    "src": "/img/solutions/tss/figure-1.webp",
+    "w": 1560,
+    "h": 610,
+    "caption": "TSS passes the limit, the discharge is stopped and then restarted",
+    "alt": "Line chart of total suspended solids with alert and limit levels"
+   },
+   {
+    "src": "/img/solutions/tss/figure-2.webp",
+    "w": 1600,
+    "h": 346,
+    "caption": "Site pictures: clear water, silty water, and at night with the LED light",
+    "alt": "Three example site pictures of a water outlet"
+   }
+  ]
+ },
+ "tilt": {
+  "overview": {
+   "src": "/img/solutions/tilt/overview.webp",
+   "w": 1600,
+   "h": 1056
+  },
+  "figures": [
+   {
+    "src": "/img/solutions/tilt/figure-1.webp",
+    "w": 1520,
+    "h": 550,
+    "caption": "Tilt of a wall over three weeks, with digging nearby",
+    "alt": "Line chart of wall tilt rising through alert and alarm levels"
+   },
+   {
+    "src": "/img/solutions/tilt/figure-2.webp",
+    "w": 1520,
+    "h": 524,
+    "caption": "Highest vibration in each 5 minutes, with work stopped at the alarm",
+    "alt": "Bar chart of vibration through a working day"
+   },
+   {
+    "src": "/img/solutions/tilt/figure-3.webp",
+    "w": 1520,
+    "h": 670,
+    "caption": "Vibration compared with guide levels for different buildings",
+    "alt": "Line chart of vibration velocity guide levels by frequency"
+   }
+  ]
+ },
+ "wbgt": {
+  "overview": {
+   "src": "/img/solutions/wbgt/overview.webp",
+   "w": 1600,
+   "h": 1056
+  },
+  "figures": [
+   {
+    "src": "/img/solutions/wbgt/figure-1.webp",
+    "w": 1600,
+    "h": 738,
+    "caption": "WBGT through a working day, with the rest breaks for each band",
+    "alt": "Line chart of WBGT rising through three heat bands and falling after rain"
+   }
+  ]
+ },
+ "dust": {
+  "overview": {
+   "src": "/img/solutions/dust/overview.webp",
+   "w": 1600,
+   "h": 1056
+  },
+  "figures": [
+   {
+    "src": "/img/solutions/dust/figure-1.webp",
+    "w": 1600,
+    "h": 610,
+    "caption": "PM10 passes the alert and alarm, and falls after water spray starts",
+    "alt": "Line chart of PM10 and PM2.5 one-hour averages"
+   },
+   {
+    "src": "/img/solutions/dust/figure-2.webp",
+    "w": 1600,
+    "h": 245,
+    "caption": "Upwind and downwind stations show where the dust comes from",
+    "alt": "Bar charts comparing upwind and downwind PM10 in two cases"
+   },
+   {
+    "src": "/img/solutions/dust/figure-3.webp",
+    "w": 1600,
+    "h": 490,
+    "caption": "Particle sizes compared",
+    "alt": "Diagram comparing a human hair with large dust, PM10, PM2.5 and PM1"
+   }
+  ]
+ },
+ "lightning": {
+  "overview": {
+   "src": "/img/solutions/lightning/overview.webp",
+   "w": 1600,
+   "h": 1056
+  },
+  "figures": [
+   {
+    "src": "/img/solutions/lightning/figure-1.webp",
+    "w": 1600,
+    "h": 734,
+    "caption": "The alert range around a site",
+    "alt": "Diagram of a 4 km alert range with one strike inside and one outside"
+   },
+   {
+    "src": "/img/solutions/lightning/figure-2.webp",
+    "w": 1600,
+    "h": 504,
+    "caption": "One alert: strikes, strobe light, siren and SMS",
+    "alt": "Timeline of lightning strikes, the flashing light, the siren and SMS messages"
+   }
+  ]
+ },
+ "anpr": {
+  "overview": {
+   "src": "/img/solutions/anpr/overview.webp",
+   "w": 1600,
+   "h": 1056
+  },
+  "figures": [
+   {
+    "src": "/img/solutions/anpr/figure-1.webp",
+    "w": 1600,
+    "h": 471,
+    "caption": "What happens when a car arrives",
+    "alt": "Flow diagram of the decision for registered, visitor, unregistered and blocked vehicles"
+   },
+   {
+    "src": "/img/solutions/anpr/figure-2.webp",
+    "w": 1600,
+    "h": 584,
+    "caption": "The entry record on the dashboard",
+    "alt": "Dashboard with spaces in use, entries today and a table of vehicles"
+   }
+  ]
+ },
+ "dismissal": {
+  "overview": {
+   "src": "/img/solutions/dismissal/overview.webp",
+   "w": 1600,
+   "h": 1056
+  },
+  "figures": [
+   {
+    "src": "/img/solutions/dismissal/figure-1.webp",
+    "w": 1600,
+    "h": 640,
+    "caption": "The display in the waiting area",
+    "alt": "Display listing arriving car plates with student classes"
+   },
+   {
+    "src": "/img/solutions/dismissal/figure-2.webp",
+    "w": 1600,
+    "h": 386,
+    "caption": "From the school gate to the pick-up point",
+    "alt": "Diagram of a car passing the gate camera, queueing and reaching the pick-up point"
+   }
+  ]
+ },
+ "energy": {
+  "overview": {
+   "src": "/img/solutions/energy/overview.webp",
+   "w": 1600,
+   "h": 1056
+  },
+  "figures": [
+   {
+    "src": "/img/solutions/energy/figure-1.webp",
+    "w": 1600,
+    "h": 606,
+    "caption": "Building power over one day, before and after a change",
+    "alt": "Line chart of building power before and after, with lower power when closed"
+   },
+   {
+    "src": "/img/solutions/energy/figure-2.webp",
+    "w": 1600,
+    "h": 550,
+    "caption": "Half-hour demand against the contracted level",
+    "alt": "Bar chart of half-hour demand with three bars above the contracted level"
+   },
+   {
+    "src": "/img/solutions/energy/figure-3.webp",
+    "w": 1600,
+    "h": 376,
+    "caption": "Share of energy in one month",
+    "alt": "Bar chart of energy share by use"
+   }
+  ]
+ },
+ "effluent": {
+  "overview": {
+   "src": "/img/solutions/effluent/overview.webp",
+   "w": 1600,
+   "h": 1056
+  },
+  "figures": [
+   {
+    "src": "/img/solutions/effluent/figure-1.webp",
+    "w": 1600,
+    "h": 900,
+    "caption": "pH falls below the limit, the outlet is shut and then opened again",
+    "alt": "Line charts of pH and flow to the sewer during a shut-off"
+   }
+  ]
+ },
+ "corrosivity": {
+  "overview": {
+   "src": "/img/solutions/corrosivity/overview.webp",
+   "w": 1600,
+   "h": 1056
+  },
+  "figures": [
+   {
+    "src": "/img/solutions/corrosivity/figure-1.webp",
+    "w": 1600,
+    "h": 568,
+    "caption": "Time of wetness: hours counted as wet",
+    "alt": "Line chart of relative humidity over three days with wet periods shaded"
+   },
+   {
+    "src": "/img/solutions/corrosivity/figure-2.webp",
+    "w": 1600,
+    "h": 550,
+    "caption": "Metal loss of carbon steel over one year",
+    "alt": "Line chart of metal loss with plate results at three collections"
+   }
+  ]
+ },
+ "gas": {
+  "overview": {
+   "src": "/img/solutions/gas/overview.webp",
+   "w": 1600,
+   "h": 1056
+  },
+  "figures": [
+   {
+    "src": "/img/solutions/gas/figure-1.webp",
+    "w": 1600,
+    "h": 964,
+    "caption": "Methane and hydrogen sulphide over one day",
+    "alt": "Line charts of methane and hydrogen sulphide with alert and alarm levels"
+   }
+  ]
+ },
+ "coldroom": {
+  "overview": {
+   "src": "/img/solutions/coldroom/overview.webp",
+   "w": 1600,
+   "h": 1056
+  },
+  "figures": [
+   {
+    "src": "/img/solutions/coldroom/figure-1.webp",
+    "w": 1600,
+    "h": 587,
+    "caption": "Cold room temperature: door openings give no alert, a cooling failure does",
+    "alt": "Line chart of cold room temperature over a day"
+   },
+   {
+    "src": "/img/solutions/coldroom/figure-2.webp",
+    "w": 1600,
+    "h": 798,
+    "caption": "Warehouse temperature and humidity over one week",
+    "alt": "Line charts of warehouse temperature and humidity"
+   }
+  ]
+ },
+ "datacentre": {
+  "overview": {
+   "src": "/img/solutions/datacentre/overview.webp",
+   "w": 1600,
+   "h": 1056
+  },
+  "figures": [
+   {
+    "src": "/img/solutions/datacentre/figure-1.webp",
+    "w": 1600,
+    "h": 640,
+    "caption": "A cooling unit fails: rack temperature, alert and alarm",
+    "alt": "Line chart of air temperature at two racks during a cooling failure"
+   },
+   {
+    "src": "/img/solutions/datacentre/figure-2.webp",
+    "w": 1600,
+    "h": 565,
+    "caption": "Leak map: the alarm gives the place of the leak",
+    "alt": "Plan of a server room with a leak-sensing cable and the leak position"
+   }
+  ]
+ }
+}

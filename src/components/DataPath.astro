@@ -1,0 +1,36 @@
+---
+// The four stages every solution follows: field, edge, cloud, your team.
+const { s } = Astro.props;
+---
+<div class="path">
+<div class="path-box">
+<div class="mono">01 · In the field</div>
+{s.sensors.map((x) => <div class="chip">{x}</div>)}
+<div class="foot">{s.link}</div>
+</div>
+<div class="path-arrow" aria-hidden="true">→</div>
+<div class="path-box edge">
+<div class="mono">02 · At the edge</div>
+<h3>{s.edge}</h3>
+<p class="small">{s.edgeNote}</p>
+<div class="chip dash"><span class="muted">Power: </span>{s.power}</div>
+<div class="chip act"><b>On site: </b>{s.local}</div>
+</div>
+<div class="path-arrow" aria-hidden="true">→</div>
+<div class="path-box">
+<div class="mono">03 · In the cloud</div>
+<h3>BluLog platform</h3>
+<div class="chip">Limits and alarm rules</div>
+<div class="chip">Charts, history and reports</div>
+<div class="chip">Device health and remote updates</div>
+<div class="foot">{s.uplink}</div>
+</div>
+<div class="path-arrow" aria-hidden="true">→</div>
+<div class="path-box">
+<div class="mono">04 · Your team and systems</div>
+<div class="chip">SMS and email alerts, with escalation</div>
+<div class="chip">Dashboard on PC and mobile</div>
+<div class="chip">Scheduled reports, CSV and Excel</div>
+<div class="chip">REST API to your own system</div>
+</div>
+</div>

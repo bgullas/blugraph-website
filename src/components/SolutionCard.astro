@@ -1,0 +1,12 @@
+---
+import figures from '../data/figures.json';
+const { s } = Astro.props;
+const f = figures[s.id].overview;
+---
+<a class={`card a-${s.area}`} href={s.url}>
+<div class="thumb"><img src={f.src} width={f.w} height={f.h} alt="" loading="lazy" decoding="async"></div>
+<span class="mono">{s.code}</span>
+<h3>{s.name}</h3>
+<p>{s.promise}</p>
+<span class="more">Open solution →</span>
+</a>

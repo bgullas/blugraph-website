@@ -1,0 +1,73 @@
+---
+import Base from '../../layouts/Base.astro';
+import SpecTable from '../../components/SpecTable.astro';
+import Figure from '../../components/Figure.astro';
+import Architecture from '../../components/Architecture.astro';
+import Cta from '../../components/Cta.astro';
+import figures from '../../data/figures.json';
+const caps = [
+  ['Sensors', 'Accepts any measurement from connected sensors, such as level, flow, pressure, temperature or water quality. Units and alarm limits are set for each sensor.'],
+  ['Dashboard', 'Shows every location with its latest readings, alarm state, battery level and signal. Charts by day, week, month or chosen dates.'],
+  ['Alarms', 'Alert, Alarm and Critical limits; offline and sensor-fault alerts; a notice when readings return to normal.'],
+  ['Battery alarm', 'Battery level with every report, and an alarm when a change is due.'],
+  ['Notifications', 'SMS and email to named groups. Escalation if an alarm is not acknowledged.'],
+  ['Reports', 'Scheduled reports, data availability, and CSV or Excel download.'],
+  ['Device management', 'Remote settings, maintenance mode, firmware updates and device health.'],
+  ['Integration', 'REST API over HTTPS. Alarm push to your own system can be configured.'],
+];
+const roles = [
+  ['Viewer', 'Yes', 'No', 'No', 'No'],
+  ['Operator', 'Yes', 'Yes', 'No', 'No'],
+  ['Engineer', 'Yes', 'Yes', 'Yes', 'No'],
+  ['Administrator', 'Yes', 'Yes', 'Yes', 'Yes'],
+];
+---
+<Base title="BluLog platform" description="BluLog is BluGraph's cloud platform for live data, alarms, reports, device management and system integration, hosted in Singapore.">
+<section class="page-hero">
+<div class="wrap stack">
+<ol class="crumbs"><li><a href="/">Home</a></li><li>Platform</li></ol>
+<div class="mono">Cloud</div>
+<h1>BluLog cloud platform</h1>
+<p class="promise">Live data, alarms, reports and integration for every connected site</p>
+<p class="lead">BluLog collects data from any connected sensor or field device, stores it, raises alarms and shows it to users. It shares the data with other systems through an API. It runs across separate data centres in Singapore.</p>
+<ul class="tags"><li><a href="/platform/architecture-and-api/">Architecture and API</a></li><li><a href="/platform/security-and-data/">Security and data</a></li></ul>
+</div>
+</section>
+<section class="section band-art">
+<div class="wrap stack-lg">
+<div class="stack measure"><h2>Overall architecture</h2><p class="lead">Readings travel one secured path: from the sensor, through the BLU EDGE gateway, into independent cloud services, and out to your team and your systems.</p></div>
+<Architecture />
+</div>
+</section>
+<section class="section section-white">
+<div class="wrap stack-lg">
+<h2>What BluLog does</h2>
+<SpecTable head={['Area', 'What it does']} rows={caps} />
+</div>
+</section>
+<section class="section">
+<div class="wrap stack-lg">
+<div class="stack measure"><h2>Readings against their limits</h2><p class="lead">Each reading is drawn against its limits. When one is crossed, the right group is told by SMS and email, and the alarm is escalated if nobody acknowledges it.</p></div>
+<div class="fig-grid">
+<Figure fig={figures.flood.figures[0]} />
+<Figure fig={figures.iaq.figures[1]} />
+<Figure fig={figures.noise.figures[1]} />
+<Figure fig={figures.datacentre.figures[1]} />
+</div>
+</div>
+</section>
+<section class="section section-white">
+<div class="wrap stack-lg">
+<div class="stack measure"><h2>Users and roles</h2><p class="lead">Each person has an individual account with one of four roles.</p></div>
+<SpecTable head={['Role', 'View data', 'Acknowledge alarms', 'Change alarm limits', 'Manage users']} rows={roles} />
+</div>
+</section>
+<section class="section">
+<div class="wrap row">
+<a class="card" href="/platform/architecture-and-api/"><span class="mono">Platform</span><h3>Architecture and API</h3><p>Independent services, and a REST API that gives your systems read access to readings, alarms and device status.</p><span class="more">Read more →</span></a>
+<a class="card" href="/platform/security-and-data/"><span class="mono">Platform</span><h3>Security and data</h3><p>Encryption from device to user, a certificate for each device, and data that stays yours.</p><span class="more">Read more →</span></a>
+<a class="card" href="/products/blu-edge-gateway/"><span class="mono">Edge</span><h3>BLU EDGE gateways</h3><p>The hardware that connects field sensors to BluLog.</p><span class="more">Read more →</span></a>
+</div>
+</section>
+<Cta title="See BluLog with your own kind of data" text="Ask for a walk-through of the dashboard, alarms and reports." label="Ask for a walk-through" />
+</Base>
