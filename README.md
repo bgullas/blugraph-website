@@ -7,7 +7,7 @@ Static site for www.blugraph.com (BluGraph Technologies Pte Ltd), built with [As
 
 ## Run it
 
-Needs Node.js 22 or newer.
+Needs Node.js. The preview build uses version 24.
 
 ```bash
 npm install
