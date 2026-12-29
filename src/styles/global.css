@@ -293,3 +293,6 @@ a.card[class*='a-']:hover { border-color: var(--accent); }
 .demo-band .stack { flex: 1 1 420px; }
 .btn-row { display: flex; flex-wrap: wrap; gap: 12px; }
 .form > label, .slots label { flex: none; }
+
+.btn-wa { background: #1f8f4e; border-color: #1f8f4e; color: #fff; }
+.btn-wa:hover { background: #18753f; border-color: #18753f; }
