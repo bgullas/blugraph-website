@@ -66,6 +66,6 @@ In the better design, the gateway beside the sensor reads pH every few seconds, 
 - **Sensor care.** A pH sensor drifts and fouls. Clean and calibrate it against buffer solutions on a schedule, and record each calibration.
 - **Record the valve position** as well as pH and flow, so the record shows that the shut-off worked.
 
-BluGraph's trade effluent solution uses the BLU EDGE Relay Gateway to check limits at the site and switch the shut-off by relay, with pH, flow and gate position recorded on the BluLog platform.
+BluGraph's trade effluent solution is designed around the BLU EDGE Relay Gateway, which checks limits at the site and switches the shut-off by relay. The shut-off is tested before handover, with pH, flow and gate position recorded on the BluLog platform.
 
 *Source: published requirements for discharge of trade effluent into the public sewerage system, version of September 2025.*
