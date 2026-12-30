@@ -56,6 +56,7 @@ Do not edit files in `dist/` by hand. They are overwritten by the next build, an
 - `src/data/areas.js`: the six application areas
 - `src/data/products.js`: product pages
 - `src/data/figures.json` and `public/img/solutions/`: pictures and charts for each solution
+- `public/briefs/` and `src/data/briefs.json`: the solution brief PDF offered on each solution page
 - `src/pages/insights/`: one Markdown file per article
 - `src/layouts/Base.astro`: header, navigation and footer
 - `src/components/`: shared parts such as solution diagrams, forms and the certificate badge

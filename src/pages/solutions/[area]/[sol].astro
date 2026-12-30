@@ -7,6 +7,7 @@ import SpecTable from '../../../components/SpecTable.astro';
 import { solutions } from '../../../data/solutions.js';
 import { area } from '../../../data/areas.js';
 import figures from '../../../data/figures.json';
+import briefs from '../../../data/briefs.json';
 
 export function getStaticPaths() {
   return solutions.map((s, i) => ({
@@ -17,6 +18,7 @@ export function getStaticPaths() {
 const { s, prev, next } = Astro.props;
 const a = area(s.area);
 const f = figures[s.id];
+const brief = briefs[s.id];
 const quote = `/contact/?for=${encodeURIComponent(s.name)}#quote`;
 ---
 <Base title={s.name} description={`${s.promise}. ${s.intro}`} image={f.overview.src}>
@@ -50,8 +52,9 @@ const quote = `/contact/?for=${encodeURIComponent(s.name)}#quote`;
 <div class="wrap split">
 <div class="main stack">
 <h2>Key specifications</h2>
-<p class="muted">Standard design. Ask us for the full solution brief.</p>
+<p class="muted">Standard design. The solution brief has the full specifications, alarm settings and delivery steps.</p>
 <SpecTable head={['Item', 'Standard design']} rows={s.specs} />
+<div class="btn-row"><a class="btn btn-line" href={brief.src} download>Download the solution brief (PDF, {brief.size})</a></div>
 </div>
 <div class={`side stack a-${s.area}`} style="gap: 14px">
 <h2 style="font-size: 24px">What you get</h2>

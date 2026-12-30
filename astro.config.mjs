@@ -38,5 +38,8 @@ export default defineConfig({
   site: 'https://www.blugraph.com',
   base: base || '/',
   trailingSlash: 'always',
+  // Plain, readable output: assets in /assets/ and HTML left unsquashed.
+  compressHTML: false,
+  build: { assets: 'assets' },
   integrations: [sitemap(), prefixLinks],
 });
