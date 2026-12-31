@@ -106,6 +106,12 @@ const org = {
     const open = header.classList.toggle('open');
     toggle.setAttribute('aria-expanded', String(open));
   });
+  // Opened from a folder instead of a web server: a folder link needs its index.html.
+  if (location.protocol === 'file:') {
+    document.querySelectorAll('a[href]').forEach((a) => {
+      if (a.protocol === 'file:' && a.pathname.endsWith('/')) a.pathname += 'index.html';
+    });
+  }
 </script>
 </body>
 </html>

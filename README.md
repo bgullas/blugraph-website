@@ -32,9 +32,11 @@ Only the contents of `dist/` go on the web server. Everything else in this repos
 3. The host must serve `index.html` for a folder address (`/demo/` serves `/demo/index.html`) and should serve `404.html` for missing pages. Any ordinary static host does both.
 4. The site must be served over https. The demo booking calendar will not display on an http page.
 
+Links between pages are relative, so the site also works when `dist/index.html` is opened directly from a folder. If you have the zip, unzip it first: a page opened from inside the zip cannot find its styles.
+
 Do not edit files in `dist/` by hand. They are overwritten by the next build, and `dist/` is not stored in this repository.
 
-`SITE_BASE` is only for a preview under a sub-path. The GitHub Pages workflow sets `SITE_BASE=/blugraph-website`, which prefixes every link and adds noindex. A build made that way will not work at a domain root.
+`SITE_BASE` is only for a preview under a sub-path. The GitHub Pages workflow sets `SITE_BASE=/blugraph-website`, which adds noindex and points `404.html` at that address. Do not upload a build made that way to blugraph.com.
 
 ## What is in the site
 
